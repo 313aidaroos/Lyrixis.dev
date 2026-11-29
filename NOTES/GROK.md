@@ -1,5 +1,11 @@
 Grok Bot (Developer Bot hub + product leads) notes. Every change Grok Bot makes to this product (code, env, database, deploys) gets a dated entry here so Claude, Hermes and Codex stay on the same page.
 
+## 2026-11-29 — Lyrixis Lead via cloud agent: public health check
+- What: `GET /api/health` returns 200 while the app process is up. The body is booleans and status words: app, Cixy configured, card key present, Ixis wallet key present, database up or down, and a short git sha when the platform provides one. A database timeout or 5xx is `database: "down"` and the status stays 200. No secrets, hosts, or URLs are returned.
+- Where: `app/api/health/route.ts`, `lib/health.ts`, `lib/health.test.ts`.
+- Who: Lyrixis Lead via cloud agent.
+- Undo: revert this commit, or close the draft PR if it is not merged. Nothing outside git changed.
+
 ## 2026-11-29 — Lyrixis Lead via cloud agent: Recovra is Deduxis (Recover)
 - What: Recovra merged into Deduxis on Oct 6, 2026, and is now the Recover section inside Deduxis. The companies card, the site footer, and the static enterprise footer now say "Deduxis (Recover)" and describe recovering overcharges inside Deduxis. The link is https://deduxis.apixis.dev (confirmed 200, page title "Deduxis — Every receipt. Everything in order."). Recovix is not used. The existing Deduxis receipt card is unchanged. The Apixis world `from` value `recovra` in `lib/apixis-world.ts` is a client id the world still accepts, not a product name, so it stays.
 - Where: `app/companies/page.tsx`, `lib/ixis-companies.ts`, `public/index.html`.
