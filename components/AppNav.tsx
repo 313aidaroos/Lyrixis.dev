@@ -49,6 +49,9 @@ export function AppNav({ email }: { email?: string | null }) {
           <Link href="/pricing" className={linkClass("/pricing")}>
             Pricing
           </Link>
+          <Link href="/billing" className={linkClass("/billing")}>
+            Billing
+          </Link>
           <Link href="/login?mode=forgot" className={linkClass("/login")}>
             Forgot password
           </Link>

@@ -15,6 +15,7 @@ export async function updateSession(request: NextRequest) {
     (path.startsWith("/upload") && !demoUpload) ||
     (path.startsWith("/tracks") && !demoTrack) ||
     path.startsWith("/team") ||
+    path.startsWith("/billing") ||
     (path.startsWith("/admin") && !demoQueue);
 
   if (!url || !anonKey) {

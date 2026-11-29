@@ -12,12 +12,9 @@ function CardChoice({ card, cardReady }: { card: PriceCard; cardReady: boolean }
   }
   if (!cardReady) {
     return (
-      <span
-        data-testid="card-coming-soon"
-        className="inline-flex items-center rounded-full border border-gold/40 px-3 py-2 font-mono text-[10px] uppercase tracking-widest text-gold"
-      >
+      <p data-testid="card-coming-soon" className="max-w-xs text-sm leading-relaxed text-ink-2">
         {CARD_COMING_SOON}
-      </span>
+      </p>
     );
   }
   if (card.kind === "checkout") {
@@ -38,7 +35,7 @@ export function PriceList({ cardReady }: { cardReady: boolean }) {
         Every price
       </h2>
       <p className="mt-3 max-w-2xl text-sm text-ink-2">
-        100 Ixis equals $1. Pay with Ixis, or by card when card checkout is on. {CARD_COMING_SOON} means the card keys are not set. Ixis still works.
+        {cardReady ? "100 Ixis equals $1. Pay by card or with Ixis." : CARD_COMING_SOON}
       </p>
       <div className="mt-8 grid gap-4">
         {PRICE_LIST.map((row) => (

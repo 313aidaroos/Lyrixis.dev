@@ -11,7 +11,7 @@ import {
 } from "@/lib/ixis-pricing";
 
 export function PricingPlans({ contactHref = "#contact-sales", cardReady = false }: { contactHref?: string; cardReady?: boolean }) {
-  const choice = cardReady ? PAYMENT_CHOICE : `${PAYMENT_CHOICE} ${CARD_COMING_SOON}.`;
+  const choice = cardReady ? PAYMENT_CHOICE : CARD_COMING_SOON;
   return (
     <div className="grid items-stretch gap-5 lg:grid-cols-3">
       <article className="glass flex flex-col rounded-3xl p-6 sm:p-8 ring-1 ring-cyan/40">
