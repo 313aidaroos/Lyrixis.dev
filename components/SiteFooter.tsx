@@ -10,7 +10,10 @@ export function SiteFooter() {
       <div className="seam" />
       <div className="mx-auto grid max-w-7xl gap-10 px-6 py-14 sm:grid-cols-5">
         <div className="sm:col-span-2">
-          <img src="/brand/logo-full.png" alt="Lyrixis" className="h-12 w-auto object-contain" />
+          <picture>
+            <source srcSet="/brand/logo-full@web.webp" type="image/webp" />
+            <img src="/brand/logo-full@web.png" alt="Lyrixis" width={253} height={128} className="h-12 w-auto object-contain" />
+          </picture>
           <p className="mt-4 max-w-sm text-sm text-ink-3">
             The intelligence layer for music catalogs. Music. Understood. All-Access is $30 a month, or $3 a song.
             Labels and companies: contact sales.

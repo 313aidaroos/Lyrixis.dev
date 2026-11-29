@@ -11,8 +11,12 @@
   "fonts": ["Manrope", "Monoton", "Martian Mono"],
   "files": {
     "logo-full": "logo-full.png",
+    "logo-full-web-png": "logo-full@web.png",
+    "logo-full-web-webp": "logo-full@web.webp",
     "logo-full-white": "logo-full-white.png",
     "mark": "mark.png",
+    "mark-web-png": "mark@web.png",
+    "mark-web-webp": "mark@web.webp",
     "mark-white": "mark-white.png",
     "favicon": "favicon.ico",
     "favicon-32": "favicon-32.png",
