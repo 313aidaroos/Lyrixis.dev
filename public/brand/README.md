@@ -1,6 +1,6 @@
 # Lyrixis brand kit
 
-One folder, served at `/brand/`. PNG and ICO only. Do not add another logo file anywhere else in the repo.
+One folder, served at `/brand/`. Masters are PNG and ICO. `logo-full@web` and `mark@web` are resized copies of those masters for the website. Do not add another logo file anywhere else in the repo.
 
 Colors are the ones in `brand.json`. The site theme uses the same hex values: `--violet`, `--cyan`, `--bg`, and `--ink` in `app/globals.css`.
 
@@ -21,7 +21,9 @@ Colors are the ones in `brand.json`. The site theme uses the same hex values: `-
 - `favicon-32.png` — 32×32 PNG tab icon.
 - `apple-touch-icon.png` — 180×180, mark centered on the background color.
 - `icon-192.png` and `icon-512.png` — home-screen icons, mark centered on the background color.
-- `og-image.png` — 1200×630 link preview. The full logo is centered on the background color.
+- `logo-full@web.webp` and `logo-full@web.png` — the same lockup resized to 253×128, about twice the header height. Pages use these. The master stays `logo-full.png`.
+- `mark@web.webp` and `mark@web.png` — the same mark resized to 576×553, about twice the home hero box. The master stays `mark.png`.
+- `og-image.png` — 1200×630 link preview. The full logo is centered on the background color. It is already present.
 
 The white files are flat white recolors of the cutout. They are not separate drawings.
 
