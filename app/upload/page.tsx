@@ -3,13 +3,23 @@ import { CARD_COMING_SOON } from "@/lib/card-copy";
 import { AppNav } from "@/components/AppNav";
 import { SiteFooter } from "@/components/SiteFooter";
 import { UploadForm } from "@/components/UploadForm";
+import { ServiceUpgrade } from "@/components/ServiceUpgrade";
+import { isDatabaseUnavailable } from "@/lib/service-down";
 
 export const dynamic = "force-dynamic";
 
 export default async function UploadPage({ searchParams }: { searchParams: Promise<{ demo?: string }> }) {
   const params = await searchParams;
   const demo = params.demo === "1";
-  const email = demo ? "demo@lyrixis.test" : (await requireUser()).email;
+  let email = "demo@lyrixis.test";
+  if (!demo) {
+    try {
+      email = (await requireUser()).email;
+    } catch (error) {
+      if (isDatabaseUnavailable(error)) return <ServiceUpgrade />;
+      throw error;
+    }
+  }
   return (
     <div>
       <AppNav email={email} />

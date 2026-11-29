@@ -5,6 +5,26 @@ Grok Bot (Developer Bot hub + product leads) notes. Every change Grok Bot makes 
 - Where: `LYRIXIS_SKUS.md`, `LYRIXIS_DEVELOPER_BRIEF.md`, `.env.example`.
 - Who: Lyrixis Lead via cloud agent.
 - Undo: revert this commit, or close the draft PR if it is not merged. Nothing outside git changed.
+## 2026-11-29 — Lyrixis Lead via cloud agent: shared-database migration pack, not applied
+- What: added `supabase/migrations-pack/` with 0001–0010 and the dated SQL files in run order. Tables, indexes, enum types, policies, and triggers in the copies are guarded so a second run does not fail on objects that already exist. The originals in `database/migrations/` are unchanged. Nothing was applied and no Supabase project was touched. The app reads optional `SUPABASE_DB_SCHEMA` / `NEXT_PUBLIC_SUPABASE_DB_SCHEMA` and stays on `public` when they are unset. No env value was set.
+- Where: `supabase/migrations-pack/`, `lib/env.ts`, `lib/supabase/admin.ts`, `lib/supabase/server.ts`, `lib/supabase/client.ts`, `lib/supabase/middleware.ts`, `services/catalog.ts`, `.env.example`, `lib/schema-env.test.ts`.
+- Who: Lyrixis Lead via cloud agent.
+- Undo: revert this commit, or close the draft PR if it is not merged. Do not run the pack unless the owner asks.
+## 2026-11-29 — Lyrixis Lead via cloud agent: stay up when the database is down
+- What: `GET /api/pricing/tiers` returns the locked price list (song $3/300 Ixis, voice setup $5/500, voice song $6/600, extra take 100 Ixis, release $9/900 pending distributor at 90/10, All-Access $30 or 3,000 Ixis a month, Label contact sales) when the table cannot be read, instead of 500. Catalog search returns 503 with a friendly message. `/catalog` still says the catalog is temporarily unavailable. Dashboard, upload, a track, team, billing, and the enterprise admin page show "Lyrixis is being upgraded and will be back shortly." instead of crashing when the database cannot be reached.
+- Where: `app/api/pricing/tiers/route.ts`, `lib/locked-prices.ts`, `services/catalog.ts`, `lib/service-down.ts`, `components/ServiceUpgrade.tsx`, `app/error.tsx`, `app/dashboard/page.tsx`, `app/upload/page.tsx`, `app/tracks/[id]/page.tsx`, `app/team/page.tsx`, `app/billing/page.tsx`, `app/admin/enterprise/page.tsx`, `lib/degrade.test.ts`.
+- Who: Lyrixis Lead via cloud agent.
+- Undo: revert this commit, or close the draft PR if it is not merged. Nothing outside git changed.
+## 2026-11-29 — Lyrixis Lead via cloud agent: public health check
+- What: `GET /api/health` returns 200 while the app process is up. The body is booleans and status words: app, Cixy configured, card key present, Ixis wallet key present, database up or down, and a short git sha when the platform provides one. A database timeout or 5xx is `database: "down"` and the status stays 200. No secrets, hosts, or URLs are returned.
+- Where: `app/api/health/route.ts`, `lib/health.ts`, `lib/health.test.ts`.
+- Who: Lyrixis Lead via cloud agent.
+- Undo: revert this commit, or close the draft PR if it is not merged. Nothing outside git changed.
+## 2026-11-29 — Lyrixis Lead via cloud agent: web-sized logo derivatives
+- What: resized the existing brand masters, without redrawing them. `logo-full@web` is 253×128 (twice the 64px header). `mark@web` is 576×553 (twice the 288px hero). WebP and PNG. Masters stay. The header, footer, signed-in nav, home hero, and the static enterprise page use the derivatives. `og-image.png` was already in the kit (1200×630) and was not replaced.
+- Where: `public/brand/logo-full@web.webp`, `public/brand/logo-full@web.png`, `public/brand/mark@web.webp`, `public/brand/mark@web.png`, `public/brand/brand.json`, `public/brand/README.md`, `components/SiteNav.tsx`, `components/SiteFooter.tsx`, `components/AppNav.tsx`, `app/page.tsx`, `public/index.html`.
+- Who: Lyrixis Lead via cloud agent.
+- Undo: revert this commit, or close the draft PR if it is not merged. The master PNGs are unchanged.
 
 ## 2026-11-29 — Lyrixis Lead via cloud agent: Recovra is Deduxis (Recover)
 - What: Recovra merged into Deduxis on Oct 6, 2026, and is now the Recover section inside Deduxis. The companies card, the site footer, and the static enterprise footer now say "Deduxis (Recover)" and describe recovering overcharges inside Deduxis. The link is https://deduxis.apixis.dev (confirmed 200, page title "Deduxis — Every receipt. Everything in order."). Recovix is not used. The existing Deduxis receipt card is unchanged. The Apixis world `from` value `recovra` in `lib/apixis-world.ts` is a client id the world still accepts, not a product name, so it stays.
