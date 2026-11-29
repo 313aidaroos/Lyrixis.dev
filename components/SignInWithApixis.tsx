@@ -18,6 +18,8 @@ export function SignInWithApixis({ next, className }: { next?: string; className
       </a>
       <br />
       <small>One Apixis account for every family site.</small>
+      <br />
+      <a href="/login?mode=forgot">Forgot password</a>
     </p>
   );
 }

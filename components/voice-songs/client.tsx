@@ -116,6 +116,7 @@ export function AuthGate({
         </p>
         <div className="mt-6 flex flex-wrap gap-3">
           <Link href="/auth/apixis/start?next=/voice-songs/desk" className="btn-primary">Log in with Apixis ID</Link>
+          <Link href="/login?mode=forgot" className="btn-secondary">Forgot password</Link>
           {demoAvailable && (
             <button type="button" className="btn-secondary" onClick={() => void openDemo(false)}>Open the demo</button>
           )}

@@ -26,7 +26,7 @@ function SetPasswordInner() {
         <h1 className="mt-3 font-display text-3xl font-bold">{reset ? "Choose a new password" : "Choose a password"}</h1>
         <p className="mt-2 text-sm text-ink-2">
           {reset
-            ? "Pick a new password for your account. It works on every Apixis site that uses your Apixis ID."
+            ? "Pick a new password for this Lyrixis email login. It does not change your Apixis ID password."
             : "Next time you sign in without waiting for an email."}
         </p>
 

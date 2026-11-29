@@ -146,6 +146,9 @@ export default function HowToPage() {
           <Link href="/login" className="btn-secondary px-5 py-2.5 text-sm">
             Sign in
           </Link>
+          <Link href="/login?mode=forgot" className="btn-secondary px-5 py-2.5 text-sm">
+            Forgot password
+          </Link>
         </div>
         <div className="mt-16">
           <PlanFaq title="Plan questions" />

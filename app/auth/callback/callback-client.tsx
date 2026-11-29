@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
+import { recoveryNext } from "@/lib/auth-reset";
 import { createBrowserSupabaseClient } from "@/lib/supabase/client";
 
 function safeNext(raw: string | null): string {
@@ -18,14 +19,15 @@ export function CallbackClient() {
     let cancelled = false;
     (async () => {
       const supabase = createBrowserSupabaseClient();
-      const next = safeNext(params.get("next"));
+      const hash = new URLSearchParams(window.location.hash.replace(/^#/, ""));
+      const type = params.get("type") || hash.get("type");
+      const next = type === "recovery" ? recoveryNext(params.get("next")) : safeNext(params.get("next"));
       try {
         const code = params.get("code");
         if (code) {
           const { error } = await supabase.auth.exchangeCodeForSession(code);
           if (error) throw error;
         } else {
-          const hash = new URLSearchParams(window.location.hash.replace(/^#/, ""));
           const access_token = hash.get("access_token");
           const refresh_token = hash.get("refresh_token");
           if (!access_token || !refresh_token) {
