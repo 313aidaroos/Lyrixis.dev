@@ -1,4 +1,5 @@
 import { createServerClient, type CookieOptions } from "@supabase/ssr";
+import { getSupabaseDbSchema } from "@/lib/env";
 import { NextResponse, type NextRequest } from "next/server";
 
 export async function updateSession(request: NextRequest) {
@@ -31,6 +32,7 @@ export async function updateSession(request: NextRequest) {
   let supabaseResponse = NextResponse.next({ request });
 
   const supabase = createServerClient(url, anonKey, {
+    db: { schema: getSupabaseDbSchema() },
     cookies: {
       getAll() {
         return request.cookies.getAll();

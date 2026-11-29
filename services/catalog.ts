@@ -1,6 +1,7 @@
 import { randomBytes } from "crypto";
 import { createClient, type SupabaseClient } from "@supabase/supabase-js";
 import { createAdminClient } from "@/lib/supabase/admin";
+import { getSupabaseDbSchema } from "@/lib/env";
 import { HttpError } from "@/lib/errors";
 import { normalizeIsrc, normalizeIswc, normalizeUpc, formatIsrc, formatIswc } from "@/lib/music-ids";
 
@@ -80,7 +81,8 @@ function createAnonClient(): SupabaseClient {
   }
   return createClient(url, anon, {
     auth: { persistSession: false, autoRefreshToken: false },
-  });
+    db: { schema: getSupabaseDbSchema() },
+  }) as SupabaseClient;
 }
 
 function mapRecording(row: RecordingRow): CatalogRecording {
