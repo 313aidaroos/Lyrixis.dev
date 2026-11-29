@@ -4,8 +4,9 @@
 **Owner:** Apixis Dev LLC (Illinois). Contact: Lyrixis@Apixis.dev
 **Principle:** One engine. Any catalog size. Pay per song.
 
-This document is the source of truth for the build. `schema.sql` is the database
-migration. `index.html` is the live marketing site (already deployable, no backend).
+This document started as the build brief. The stack and processing sections below
+are current as of 2026-11-29. Lyrics run inside Vercel. There is no Redis queue
+and no Railway worker.
 
 ---
 
@@ -25,12 +26,10 @@ route to email until the real pipeline exists. Do not add a fake upload flow.
 
 ## 1. Stack
 
-- **Next.js 14+ (App Router) + TypeScript + Tailwind** — web app and REST API
-- **Supabase** — Postgres, Auth (email/password + Google), private Storage buckets
-- **Stripe** — single-track checkout, balance top-ups, invoices later
-- **Redis + BullMQ** — job queue
-- **A long-running worker process** (Railway / Fly.io / Render) — **not** Vercel serverless.
-  Audio processing exceeds serverless limits. Vercel hosts the web app only.
+- **Next.js (App Router) + TypeScript + Tailwind** — web app and REST API, hosted on Vercel
+- **Supabase** — Postgres, Auth, private Storage buckets
+- **Stripe** — optional card checkout. Ixis stays in the Apixis Wallet. `NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY` is optional and unused by Checkout.
+- **ffmpeg-static + Whisper** — lyrics run in the Vercel function that accepted the upload (`after()`). The key is `TRANSCRIPTION_API_KEY`. There is no Redis, no BullMQ, and no Railway / Fly / Render worker.
 
 ```
 /app            routes + pages
@@ -38,7 +37,7 @@ route to email until the real pipeline exists. Do not add a fake upload flow.
 /lib            utils, supabase client, auth helpers
 /services       business logic (pricing, billing, exports, tracks)
 /providers      swappable AI provider adapters
-/workers        BullMQ processors (separate deployable)
+/workers        removed; processing is in the Vercel function
 /app/api        REST endpoints
 /types          shared TS types
 /database       migrations + seeds
@@ -81,12 +80,12 @@ Unit economics are worthless if costs are guessed.
 
 ## 3. Processing pipeline
 
-Upload returns immediately with a `track_id`. Everything else is queued.
+Upload returns a track page. `startTrackProcessing` schedules `processTrack` with Next `after()` on Vercel. ffmpeg-static normalizes the audio. Whisper (`TRANSCRIPTION_API_KEY`) transcribes it. Nothing is queued on Redis.
 
 ```
 1  validate      MIME + magic bytes + size cap + duration cap
 2  store         private bucket, sha256 recorded, signed URLs only
-3  normalize     ffmpeg → 16kHz mono wav for the model
+3  normalize     ffmpeg-static → 16 kHz mono for the model
 4  separate      (optional) vocal isolation — improves music transcription a lot
 5  transcribe    TranscriptionProvider
 6  language      LanguageProvider (language + dialect + confidences)
@@ -227,11 +226,11 @@ NEXT_PUBLIC_SUPABASE_URL=
 NEXT_PUBLIC_SUPABASE_ANON_KEY=
 SUPABASE_SERVICE_ROLE_KEY=
 
+# Optional. Card checkout. Leave unset and card checkout stays off. Ixis still works.
 STRIPE_SECRET_KEY=
 STRIPE_WEBHOOK_SECRET=
+# Optional. Not used by Checkout. Safe to leave unset.
 NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY=
-
-REDIS_URL=
 
 TRANSCRIPTION_PROVIDER=whisper_v3
 TRANSCRIPTION_API_KEY=
@@ -242,7 +241,7 @@ AUDIO_ANALYSIS_PROVIDER=
 STORAGE_BUCKET=lyrixis-audio-private
 MAX_UPLOAD_MB=100
 MAX_DURATION_SECONDS=900
-APP_URL=https://lyrixis.com
+APP_URL=https://lyrixis.apixis.dev
 ```
 
 ---

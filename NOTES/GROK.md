@@ -1,5 +1,11 @@
 Grok Bot (Developer Bot hub + product leads) notes. Every change Grok Bot makes to this product (code, env, database, deploys) gets a dated entry here so Claude, Hermes and Codex stay on the same page.
 
+## 2026-11-29 — Lyrixis Lead via cloud agent: SKU sheet and developer brief
+- What: `LYRIXIS_SKUS.md` now lists the dotted SKUs and current prices, and the site https://lyrixis.apixis.dev. The old underscore volume plans are marked not current. `LYRIXIS_DEVELOPER_BRIEF.md` no longer tells anyone to run Redis, BullMQ, or a Railway worker. Lyrics run in Vercel with ffmpeg-static and Whisper via `TRANSCRIPTION_API_KEY`. `NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY` is marked optional. `STRIPE_PRICE_SINGLE_TRACK` was already absent from `.env.example` and the docs, so nothing was deleted for that name. Vercel was not changed. PR #16 (Release Tool) was not edited or closed. Voice Songs releases do not supersede it: #16 is a pay-per-song release wizard for an uploaded recording, and Voice Songs is a separate own-voice product.
+- Where: `LYRIXIS_SKUS.md`, `LYRIXIS_DEVELOPER_BRIEF.md`, `.env.example`.
+- Who: Lyrixis Lead via cloud agent.
+- Undo: revert this commit, or close the draft PR if it is not merged. Nothing outside git changed.
+
 ## 2026-11-29 — Lyrixis Lead via cloud agent: Recovra is Deduxis (Recover)
 - What: Recovra merged into Deduxis on Oct 6, 2026, and is now the Recover section inside Deduxis. The companies card, the site footer, and the static enterprise footer now say "Deduxis (Recover)" and describe recovering overcharges inside Deduxis. The link is https://deduxis.apixis.dev (confirmed 200, page title "Deduxis — Every receipt. Everything in order."). Recovix is not used. The existing Deduxis receipt card is unchanged. The Apixis world `from` value `recovra` in `lib/apixis-world.ts` is a client id the world still accepts, not a product name, so it stays.
 - Where: `app/companies/page.tsx`, `lib/ixis-companies.ts`, `public/index.html`.
