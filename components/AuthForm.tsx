@@ -100,6 +100,9 @@ export function AuthForm() {
           </button>
         </form>
 
+        <p className="mt-6 text-center text-sm">
+          <a href="/login?mode=forgot" className="text-cyan underline-offset-4 hover:underline">Forgot password</a>
+        </p>
         <p className="mt-6 text-xs text-ink-3 text-center">
           100 Ixis = $1. Paid Ixis never expires.
         </p>

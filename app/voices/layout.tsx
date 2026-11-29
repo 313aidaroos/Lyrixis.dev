@@ -39,7 +39,7 @@ export default async function VoicesLayout({ children }: { children: React.React
           <section className="card mx-auto max-w-2xl p-8 text-center">
             <h1 className="font-display text-3xl font-extrabold">Invite-only for now</h1>
             <p className="mt-3 text-ink-2">Lyrixis Voices is open to invited businesses and creators while we finish verification and legal review.{!actor && " If you have an invite, sign in with your Apixis ID."}</p>
-            <div className="mt-6 flex justify-center gap-3">{!actor && <Link href="/login?next=/voices" className="btn-primary px-5 py-2.5">Sign in</Link>}<Link href="/waitlist" className="btn-secondary px-5 py-2.5">Request an invite</Link></div>
+            <div className="mt-6 flex flex-wrap justify-center gap-3">{!actor && <Link href="/login?next=/voices" className="btn-primary px-5 py-2.5">Sign in</Link>}{!actor && <Link href="/login?mode=forgot" className="btn-secondary px-5 py-2.5">Forgot password</Link>}<Link href="/waitlist" className="btn-secondary px-5 py-2.5">Request an invite</Link></div>
           </section>
         )}
         {inviteOnly() && access && <p className="mt-10 text-center text-xs text-ink-3">Invite-only preview. License and creator terms: {LEGAL_REVIEW_NOTE}</p>}

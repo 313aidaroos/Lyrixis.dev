@@ -6,7 +6,7 @@ import { SiteFooter } from "@/components/SiteFooter";
 import { SiteNav } from "@/components/SiteNav";
 import { cardCheckoutReady } from "@/lib/card-checkout";
 import { CARD_COMING_SOON } from "@/lib/card-copy";
-import { ALL_ACCESS_MONTHLY_USD, PAYMENT_CHOICE, TRACK_UNLOCK_IXIS } from "@/lib/ixis-pricing";
+import { ALL_ACCESS_MONTHLY_USD, TRACK_UNLOCK_IXIS } from "@/lib/ixis-pricing";
 
 export const dynamic = "force-dynamic";
 
@@ -24,7 +24,7 @@ export default async function PricingPage({
   const cardReady = cardCheckoutReady();
   const paymentChoice = cardReady
     ? "Pay by card or with Ixis (100 Ixis = $1). Ixis stays in the Apixis Wallet."
-    : `${PAYMENT_CHOICE} ${CARD_COMING_SOON}.`;
+    : CARD_COMING_SOON;
   return (
     <div>
       <SiteNav />

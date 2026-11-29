@@ -6,6 +6,13 @@ describe("Lyrixis Cixy prompt", () => {
   it("starts with the shared family core v2", () => {
     expect(CIXY_SYSTEM_PROMPT.startsWith(CIXY_CORE)).toBe(true);
     expect(CIXY_SYSTEM_PROMPT).toContain("specialized here as Lyrixis's native AI");
+    expect(CIXY_SYSTEM_PROMPT).toContain(
+      "Nexxis is now called Ominixis — same product, the marketplace and transaction layer for the Apixis AI economy.",
+    );
+    expect(CIXY_SYSTEM_PROMPT).toContain(
+      "Every Ixis site takes card AND Ixis, and lets you buy Ixis right on the site through Apixis Wallet. Where card checkout or on-site Ixis top-up isn't working on this site yet, it's coming soon.",
+    );
+    expect(CIXY_SYSTEM_PROMPT.toLowerCase()).not.toContain("card coming soon");
   });
 
   it("has no religious content outside Halaxis (Awad lock 2026-10-04)", () => {
