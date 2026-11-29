@@ -6,9 +6,10 @@
  * docs/WALLET_EMBED.md lands in ApixisWallet — callers should not build the URL.
  */
 
-export const WALLET_APP_URL = "https://apixis-wallet.vercel.app";
+/** Production Apixis Wallet. Confirmed live: this host returns 200 with the title "Apixis Wallet". */
+export const WALLET_APP_URL = "https://wallet.apixis.dev";
 
-/** Product slug Wallet allowlists. Host form `lyrixis.vercel.app` is the alternate. */
+/** Product slug the Wallet allowlists. Return host is https://lyrixis.apixis.dev. */
 export const WALLET_ORIGIN = "lyrixis";
 
 /**
