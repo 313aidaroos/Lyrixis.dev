@@ -446,6 +446,29 @@ export const PAGE_HELP: Record<string, CixyPageHelpEntry> = {
     tips: ["Raw voice recordings are not shown on this page. The studio queue is at Admin, Voice songs."],
     suggestions: ["What happens when I approve?"],
   },
+  "/billing": {
+    title: "Billing",
+    steps: [
+      "This page lists card and Ixis payments on your account: the date, the amount, what it was for, and the method.",
+      "A card payment opens the processor receipt when one is stored. An Ixis payment opens a receipt you can print.",
+      "All-Access shows the next card renewal date when a card subscription is on the account.",
+      "Cancel All-Access stops the next card charge. Access stays on until the date shown.",
+      "If a row says Not stored, Lyrixis does not have that detail in an existing table. The note at the bottom names the gap.",
+    ],
+    tips: ["The Apixis Wallet is the balance of record. 100 Ixis equals $1."],
+    suggestions: ["How do I cancel All-Access?", "Where is my receipt?"],
+  },
+  "/billing/receipts/": {
+    title: "Receipt",
+    steps: [
+      "This page is one payment: the date, your account email, what it was for, the amount, and the method.",
+      "Press Print receipt to print or save it.",
+      "A card payment that has a processor link also shows Open the card receipt.",
+      "Back to billing returns to the full list.",
+    ],
+    tips: ["Ixis receipts say the Wallet is the balance of record."],
+    suggestions: ["What does this receipt mean?"],
+  },
   "/voices": {
     title: "Lyrixis Voices",
     steps: [
