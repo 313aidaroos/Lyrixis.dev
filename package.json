@@ -9,6 +9,7 @@
     "lint": "next lint",
     "typecheck": "tsc --noEmit",
     "test": "vitest",
+    "smoke": "tsx scripts/smoke.ts",
     "test:e2e": "playwright test",
     "test:ui": "vitest --ui"
   },

@@ -1,5 +1,11 @@
 Grok Bot (Developer Bot hub + product leads) notes. Every change Grok Bot makes to this product (code, env, database, deploys) gets a dated entry here so Claude, Hermes and Codex stay on the same page.
 
+## 2026-11-29 — Lyrixis Lead via cloud agent: launch checklist and public smoke script
+- What: `docs/LAUNCH_CHECKLIST.md` lists the env names, where to set them, the Stripe webhook `https://lyrixis.apixis.dev/api/checkout/webhook`, and the Supabase redirect `https://lyrixis.apixis.dev/auth/callback` (plus localhost). `scripts/smoke.ts` checks the public pages and, only with `--write`, posts one waitlist row. Sign-in, card, password reset, billing, and Voice Songs stay manual. `scripts/generate_signin.mjs` now points at lyrixis.apixis.dev instead of the old vercel.app host. No env value was set.
+- Where: `docs/LAUNCH_CHECKLIST.md`, `scripts/smoke.ts`, `scripts/smoke.test.ts`, `scripts/generate_signin.mjs`, `package.json`.
+- Who: Lyrixis Lead via cloud agent.
+- Undo: revert this commit, or close the draft PR if it is not merged. Nothing outside git changed.
+
 ## 2026-11-29 — Lyrixis Lead via cloud agent: Recovra is Deduxis (Recover)
 - What: Recovra merged into Deduxis on Oct 6, 2026, and is now the Recover section inside Deduxis. The companies card, the site footer, and the static enterprise footer now say "Deduxis (Recover)" and describe recovering overcharges inside Deduxis. The link is https://deduxis.apixis.dev (confirmed 200, page title "Deduxis — Every receipt. Everything in order."). Recovix is not used. The existing Deduxis receipt card is unchanged. The Apixis world `from` value `recovra` in `lib/apixis-world.ts` is a client id the world still accepts, not a product name, so it stays.
 - Where: `app/companies/page.tsx`, `lib/ixis-companies.ts`, `public/index.html`.
