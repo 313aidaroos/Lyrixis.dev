@@ -1,5 +1,11 @@
 Grok Bot (Developer Bot hub + product leads) notes. Every change Grok Bot makes to this product (code, env, database, deploys) gets a dated entry here so Claude, Hermes and Codex stay on the same page.
 
+## 2026-11-29 — Lyrixis Lead via cloud agent: Recovra is Deduxis (Recover)
+- What: Recovra merged into Deduxis on Oct 6, 2026, and is now the Recover section inside Deduxis. The companies card, the site footer, and the static enterprise footer now say "Deduxis (Recover)" and describe recovering overcharges inside Deduxis. The link is https://deduxis.apixis.dev (confirmed 200, page title "Deduxis — Every receipt. Everything in order."). Recovix is not used. The existing Deduxis receipt card is unchanged. The Apixis world `from` value `recovra` in `lib/apixis-world.ts` is a client id the world still accepts, not a product name, so it stays.
+- Where: `app/companies/page.tsx`, `lib/ixis-companies.ts`, `public/index.html`.
+- Who: Lyrixis Lead via cloud agent.
+- Undo: revert this commit, or close the draft PR if it is not merged. Nothing outside git changed.
+
 ## 2026-10-17 — Grok Lyrixis Lead via cloud agent: official logo cutout and public/brand kit
 - What: cut the note-shaped L and the Lyrixis wordmark out of the scene logo (coins, guitar, studio) with rembg segmentation plus a pixel alpha mask. No redraw. Flat-white versions keep that same alpha. The site header, footer, hero mark, favicon, apple-touch icon, home-screen icons, and OG image now use `public/brand/`. Old logo files are deleted.
 - Where: `public/brand/` (`logo-full.png`, `logo-full-white.png`, `mark.png`, `mark-white.png`, `favicon.ico`, `favicon-32.png`, `apple-touch-icon.png`, `icon-192.png`, `icon-512.png`, `og-image.png`, `brand.json`, `README.md`), `app/layout.tsx`, `app/manifest.ts`, `app/page.tsx`, `components/SiteNav.tsx`, `components/SiteFooter.tsx`, `components/AppNav.tsx`, `public/index.html`, `next.config.ts`. Deleted `public/favicon.png`, `public/lyrixis-logo.png`, `public/lyrixis-mark.png`, `public/lyrixis-wordmark.png`.
