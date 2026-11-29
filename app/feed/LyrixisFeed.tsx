@@ -24,7 +24,7 @@ const skin: FeedSkin = {
   empty: "text-ink-3 text-sm",
   listRow: "border-b border-[color:var(--line)] py-3",
   signInUrl: "/auth/apixis/start?next=%2Ffeed",
-  buyIxisUrl: "https://apixis-wallet.vercel.app/buy?product=lyrixis",
+  buyIxisUrl: "https://wallet.apixis.dev/buy?product=lyrixis",
 };
 
 export function LyrixisFeed() {

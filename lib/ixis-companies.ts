@@ -15,7 +15,7 @@ export const OTHER_IXIS_COMPANIES: readonly IxisCompany[] = [
   { name: "Rawixis", url: "https://rawixis.dev" },
   { name: "Contraxis", url: "https://contraxis.dev" },
   { name: "Halaxis", url: "https://halaxis.apixis.dev" },
-  { name: "Recovra", url: "https://recovra-three.vercel.app" },
+  { name: "Recovra", url: "https://recovra.apixis.dev" },
   { name: "Deduxis", url: "https://deduxis.apixis.dev" },
   { name: "Geoxis", url: "https://geoxis.apixis.dev" },
   { name: "Ominixis", url: "https://ominixis.apixis.dev" },

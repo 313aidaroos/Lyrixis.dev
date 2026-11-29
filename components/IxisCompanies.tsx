@@ -2,7 +2,7 @@
 import { useEffect, useRef, useState, type CSSProperties } from "react";
 
 // Ixis companies shown in the footer "Ixis companies" card.
-// Same list, briefs, and URLs as Deduxis.dev PR #10. Live domains only; never *.vercel.app.
+// Same list, briefs, and URLs as Deduxis.dev PR #10. Live domains only.
 export type IxisCompany = { name: string; brief: string; url: string };
 
 export const IXIS_COMPANIES: readonly IxisCompany[] = [

@@ -16,7 +16,7 @@ import { useEffect, useState, useSyncExternalStore } from "react";
 type WalletState = { available: number | null; buy: string | null; linked: boolean; signedIn: boolean; loaded: boolean };
 
 const INITIAL: WalletState = { available: null, buy: null, linked: false, signedIn: false, loaded: false };
-const FALLBACK_BUY = "https://apixis-wallet.vercel.app/buy?product=lyrixis";
+const FALLBACK_BUY = "https://wallet.apixis.dev/buy?product=lyrixis";
 let current: WalletState = INITIAL;
 let inFlight = false;
 let started = false;

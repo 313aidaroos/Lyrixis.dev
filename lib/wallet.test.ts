@@ -12,6 +12,8 @@ describe("walletBuyUrl", () => {
   it("builds the Wallet buy link with origin and the dashboard return", () => {
     const url = new URL(walletBuyUrl());
 
+    expect(WALLET_APP_URL).toBe("https://wallet.apixis.dev");
+    expect(url.origin).toBe("https://wallet.apixis.dev");
     expect(url.origin).toBe(WALLET_APP_URL);
     expect(url.pathname).toBe("/");
     expect(url.searchParams.get("origin")).toBe(WALLET_ORIGIN);

@@ -176,7 +176,7 @@ export function RedeemButton({
           ? 'Full synced lyrics, corrections, and TXT / SRT / LRC / JSON exports for this song. 300 Ixis ($3).'
           : "Unlock this track's exports for 300 Ixis ($3)."}{' '}
         All-Access is $30 a month when you are on that plan. Pay by card or with Ixis.{' '}
-        Not enough Ixis? <a href="https://apixis-wallet.vercel.app/buy" className="text-cyan hover:underline">Buy Ixis</a>
+        Not enough Ixis? <a href="https://wallet.apixis.dev/buy?product=lyrixis" className="text-cyan hover:underline">Buy Ixis</a>
       </p>
     </div>
   );
