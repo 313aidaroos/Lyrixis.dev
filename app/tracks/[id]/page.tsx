@@ -3,6 +3,8 @@ import { AppNav } from "@/components/AppNav";
 import { SiteFooter } from "@/components/SiteFooter";
 import { TrackView } from "@/components/TrackView";
 import { DEMO_LYRIC_LINES } from "@/lib/demo-lyrics";
+import { ServiceUpgrade } from "@/components/ServiceUpgrade";
+import { isDatabaseUnavailable } from "@/lib/service-down";
 
 export const dynamic = "force-dynamic";
 
@@ -41,7 +43,13 @@ export default async function TrackPage({
       </div>
     );
   }
-  const user = await requireUser();
+  let user;
+  try {
+    user = await requireUser();
+  } catch (error) {
+    if (isDatabaseUnavailable(error)) return <ServiceUpgrade />;
+    throw error;
+  }
   return (
     <div>
       <AppNav email={user.email} />

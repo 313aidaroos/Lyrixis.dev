@@ -1,5 +1,11 @@
 Grok Bot (Developer Bot hub + product leads) notes. Every change Grok Bot makes to this product (code, env, database, deploys) gets a dated entry here so Claude, Hermes and Codex stay on the same page.
 
+## 2026-11-29 — Lyrixis Lead via cloud agent: stay up when the database is down
+- What: `GET /api/pricing/tiers` returns the locked price list (song $3/300 Ixis, voice setup $5/500, voice song $6/600, extra take 100 Ixis, release $9/900 pending distributor at 90/10, All-Access $30 or 3,000 Ixis a month, Label contact sales) when the table cannot be read, instead of 500. Catalog search returns 503 with a friendly message. `/catalog` still says the catalog is temporarily unavailable. Dashboard, upload, a track, team, billing, and the enterprise admin page show "Lyrixis is being upgraded and will be back shortly." instead of crashing when the database cannot be reached.
+- Where: `app/api/pricing/tiers/route.ts`, `lib/locked-prices.ts`, `services/catalog.ts`, `lib/service-down.ts`, `components/ServiceUpgrade.tsx`, `app/error.tsx`, `app/dashboard/page.tsx`, `app/upload/page.tsx`, `app/tracks/[id]/page.tsx`, `app/team/page.tsx`, `app/billing/page.tsx`, `app/admin/enterprise/page.tsx`, `lib/degrade.test.ts`.
+- Who: Lyrixis Lead via cloud agent.
+- Undo: revert this commit, or close the draft PR if it is not merged. Nothing outside git changed.
+
 ## 2026-11-29 — Lyrixis Lead via cloud agent: Recovra is Deduxis (Recover)
 - What: Recovra merged into Deduxis on Oct 6, 2026, and is now the Recover section inside Deduxis. The companies card, the site footer, and the static enterprise footer now say "Deduxis (Recover)" and describe recovering overcharges inside Deduxis. The link is https://deduxis.apixis.dev (confirmed 200, page title "Deduxis — Every receipt. Everything in order."). Recovix is not used. The existing Deduxis receipt card is unchanged. The Apixis world `from` value `recovra` in `lib/apixis-world.ts` is a client id the world still accepts, not a product name, so it stays.
 - Where: `app/companies/page.tsx`, `lib/ixis-companies.ts`, `public/index.html`.

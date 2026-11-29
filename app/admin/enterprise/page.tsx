@@ -4,11 +4,19 @@ import { listEnterpriseInquiries } from "@/services/enterprise";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteNav } from "@/components/SiteNav";
 import { approveInquiryAction } from "./actions";
+import { ServiceUpgrade } from "@/components/ServiceUpgrade";
+import { isDatabaseUnavailable } from "@/lib/service-down";
 
 export const dynamic = "force-dynamic";
 
 export default async function AdminEnterprisePage() {
-  const user = await requireUser();
+  let user;
+  try {
+    user = await requireUser();
+  } catch (error) {
+    if (isDatabaseUnavailable(error)) return <ServiceUpgrade />;
+    throw error;
+  }
   if (!isEnterpriseAdminEmail(user.email)) {
     return (
       <div>
