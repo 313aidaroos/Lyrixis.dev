@@ -1,5 +1,11 @@
 Grok Bot (Developer Bot hub + product leads) notes. Every change Grok Bot makes to this product (code, env, database, deploys) gets a dated entry here so Claude, Hermes and Codex stay on the same page.
 
+## 2026-11-29 — Lyrixis Lead via cloud agent: Buy Ixis uses wallet.apixis.dev
+- What: the Buy Ixis link built in `lib/wallet.ts` now opens https://wallet.apixis.dev. `origin` stays `lyrixis`. The default `return_url` stays https://lyrixis.apixis.dev/dashboard. Confirmed that host returns 200 and the page title is "Apixis Wallet". No env var was changed. `lib/apixis-wallet.ts` is a separate SDK copy and is not edited in this change.
+- Where: `lib/wallet.ts`, `lib/wallet.test.ts`. Callers that already use `WALLET_BUY_URL` (site nav, footer, app nav, price list, pricing calculator) pick this up.
+- Who: Lyrixis Lead via cloud agent.
+- Undo: revert this commit, or close the draft PR if it is not merged. Nothing outside git changed.
+
 ## 2026-10-17 — Grok Lyrixis Lead via cloud agent: official logo cutout and public/brand kit
 - What: cut the note-shaped L and the Lyrixis wordmark out of the scene logo (coins, guitar, studio) with rembg segmentation plus a pixel alpha mask. No redraw. Flat-white versions keep that same alpha. The site header, footer, hero mark, favicon, apple-touch icon, home-screen icons, and OG image now use `public/brand/`. Old logo files are deleted.
 - Where: `public/brand/` (`logo-full.png`, `logo-full-white.png`, `mark.png`, `mark-white.png`, `favicon.ico`, `favicon-32.png`, `apple-touch-icon.png`, `icon-192.png`, `icon-512.png`, `og-image.png`, `brand.json`, `README.md`), `app/layout.tsx`, `app/manifest.ts`, `app/page.tsx`, `components/SiteNav.tsx`, `components/SiteFooter.tsx`, `components/AppNav.tsx`, `public/index.html`, `next.config.ts`. Deleted `public/favicon.png`, `public/lyrixis-logo.png`, `public/lyrixis-mark.png`, `public/lyrixis-wordmark.png`.
