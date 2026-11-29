@@ -63,6 +63,7 @@ export const config = {
     "/upload/:path*",
     "/tracks/:path*",
     "/team/:path*",
+    "/billing/:path*",
     "/admin/:path*",
     "/voice-songs/:path*",
     "/login",
