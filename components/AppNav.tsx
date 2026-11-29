@@ -25,7 +25,10 @@ export function AppNav({ email }: { email?: string | null }) {
     <header className="border-b border-line/80 bg-white/75 backdrop-blur-md">
       <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-y-3 px-6 py-4">
         <Link href="/" className="flex items-center" aria-label="Lyrixis home">
-          <img src="/brand/logo-full.png" alt="" className="h-11 w-auto object-contain" />
+          <picture>
+            <source srcSet="/brand/logo-full@web.webp" type="image/webp" />
+            <img src="/brand/logo-full@web.png" alt="" width={253} height={128} className="h-11 w-auto object-contain" />
+          </picture>
         </Link>
         <nav className="flex flex-wrap items-center justify-end gap-x-5 gap-y-2">
           <Link href="/" className={linkClass("/")}>
