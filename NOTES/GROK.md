@@ -1,5 +1,11 @@
 Grok Bot (Developer Bot hub + product leads) notes. Every change Grok Bot makes to this product (code, env, database, deploys) gets a dated entry here so Claude, Hermes and Codex stay on the same page.
 
+## 2026-11-29 — Lyrixis Lead via cloud agent: Cixy steps on every product page
+- What: the existing Need help? button (the same Cixy photo) now opens steps for Voices pages that only said the marketplace was coming soon, and for voice-song paths that reused the studio overview. Compare, saved, workspace, creator, admin, a creator storefront, a license, a voice page, and a voice receipt each have their own steps. No new image and no theme change.
+- Where: `lib/cixy-page-help.ts`, `lib/__tests__/cixy-page-help.test.ts`. The button itself stays `components/CixyPageHelp.tsx` in the root layout, and the static enterprise page already has the same photo per tab.
+- Who: Lyrixis Lead via cloud agent.
+- Undo: revert this commit, or close the draft PR if it is not merged. Nothing outside git changed.
+
 ## 2026-10-17 — Grok Lyrixis Lead via cloud agent: official logo cutout and public/brand kit
 - What: cut the note-shaped L and the Lyrixis wordmark out of the scene logo (coins, guitar, studio) with rembg segmentation plus a pixel alpha mask. No redraw. Flat-white versions keep that same alpha. The site header, footer, hero mark, favicon, apple-touch icon, home-screen icons, and OG image now use `public/brand/`. Old logo files are deleted.
 - Where: `public/brand/` (`logo-full.png`, `logo-full-white.png`, `mark.png`, `mark-white.png`, `favicon.ico`, `favicon-32.png`, `apple-touch-icon.png`, `icon-192.png`, `icon-512.png`, `og-image.png`, `brand.json`, `README.md`), `app/layout.tsx`, `app/manifest.ts`, `app/page.tsx`, `components/SiteNav.tsx`, `components/SiteFooter.tsx`, `components/AppNav.tsx`, `public/index.html`, `next.config.ts`. Deleted `public/favicon.png`, `public/lyrixis-logo.png`, `public/lyrixis-mark.png`, `public/lyrixis-wordmark.png`.
