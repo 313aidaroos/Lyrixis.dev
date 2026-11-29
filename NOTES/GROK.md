@@ -1,5 +1,10 @@
 Grok Bot (Developer Bot hub + product leads) notes. Every change Grok Bot makes to this product (code, env, database, deploys) gets a dated entry here so Claude, Hermes and Codex stay on the same page.
 
+## 2026-11-29 — Lyrixis Lead via cloud agent: public health check
+- What: `GET /api/health` returns 200 while the app process is up. The body is booleans and status words: app, Cixy configured, card key present, Ixis wallet key present, database up or down, and a short git sha when the platform provides one. A database timeout or 5xx is `database: "down"` and the status stays 200. No secrets, hosts, or URLs are returned.
+- Where: `app/api/health/route.ts`, `lib/health.ts`, `lib/health.test.ts`.
+- Who: Lyrixis Lead via cloud agent.
+- Undo: revert this commit, or close the draft PR if it is not merged. Nothing outside git changed.
 ## 2026-11-29 — Lyrixis Lead via cloud agent: web-sized logo derivatives
 - What: resized the existing brand masters, without redrawing them. `logo-full@web` is 253×128 (twice the 64px header). `mark@web` is 576×553 (twice the 288px hero). WebP and PNG. Masters stay. The header, footer, signed-in nav, home hero, and the static enterprise page use the derivatives. `og-image.png` was already in the kit (1200×630) and was not replaced.
 - Where: `public/brand/logo-full@web.webp`, `public/brand/logo-full@web.png`, `public/brand/mark@web.webp`, `public/brand/mark@web.png`, `public/brand/brand.json`, `public/brand/README.md`, `components/SiteNav.tsx`, `components/SiteFooter.tsx`, `components/AppNav.tsx`, `app/page.tsx`, `public/index.html`.
