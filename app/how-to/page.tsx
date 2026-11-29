@@ -20,7 +20,7 @@ const STEPS: { id: string; title: string; body: string[]; image?: { src: string;
     image: {
       src: "/how-to/account.webp",
       alt: "Lyrixis sign-in page with Log in with Apixis ID",
-      caption: "The sign-in page on lyrixis.vercel.app.",
+      caption: "The sign-in page on lyrixis.apixis.dev.",
     },
   },
   {
@@ -112,7 +112,7 @@ export default function HowToPage() {
         <p className="font-mono text-xs uppercase tracking-[0.28em] text-cyan">Guide</p>
         <h1 className="mt-3 font-display text-4xl font-extrabold sm:font-marquee sm:text-5xl">How to use Lyrixis</h1>
         <p className="mt-4 text-lg text-ink-2">
-          Eight short steps. The pictures are from the live site at lyrixis.vercel.app.
+          Eight short steps. The pictures are from the live site at lyrixis.apixis.dev.
         </p>
         <ol className="mt-12 space-y-12">
           {STEPS.map((step, index) => (
