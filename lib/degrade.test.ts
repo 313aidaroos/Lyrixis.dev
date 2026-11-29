@@ -25,6 +25,9 @@ describe("database unavailable", () => {
     expect(isDatabaseUnavailable(new HttpError(503, "catalog_unavailable", "down"))).toBe(true);
     expect(isDatabaseUnavailable(new HttpError(401, "unauthorized", "Sign in to continue."))).toBe(false);
     expect(isDatabaseUnavailable(new Error("Enter a title"))).toBe(false);
+    expect(isDatabaseUnavailable(new Error('relation "tracks" does not exist in database'))).toBe(false);
+    expect(isDatabaseUnavailable(new Error("new row violates row-level security policy"))).toBe(false);
+    expect(isDatabaseUnavailable(new Error("connect ECONNREFUSED 10.0.0.1:5432"))).toBe(true);
   });
 
   it("answers catalog search with 503 when Supabase is not configured", async () => {

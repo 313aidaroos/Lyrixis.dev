@@ -158,6 +158,7 @@ export async function searchCatalog(rawQuery: string | null | undefined): Promis
     .limit(200);
 
   if (error) {
+    console.error("[catalog] search failed:", error.code ?? "", error.message ?? "");
     throw new HttpError(503, "catalog_unavailable", "The catalog is temporarily unavailable. Please try again shortly.");
   }
 

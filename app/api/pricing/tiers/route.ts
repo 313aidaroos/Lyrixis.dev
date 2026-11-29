@@ -26,7 +26,8 @@ export async function GET() {
     }));
 
     return Response.json({ source: "database", tiers: ixisTiers, prices });
-  } catch {
+  } catch (error) {
+    console.error("[pricing/tiers] falling back to locked prices:", error instanceof Error ? error.message : String(error));
     return Response.json({ source: "static", tiers: [staticSongTier()], prices });
   }
 }
