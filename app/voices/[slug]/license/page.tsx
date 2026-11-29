@@ -20,7 +20,7 @@ export default async function LicensePage({ params }: { params: Promise<{ slug: 
     <div className="space-y-6">
       <p className="text-sm"><Link href={`/voices/${slug}`} className="text-cyan">← {d.voice.display_name}</Link></p>
       <h1 className="font-display text-3xl font-extrabold">License this voice</h1>
-      {!actor ? <div className="card p-6">Sign in with your Apixis ID to license a voice. <Link href={`/login?next=/voices/${slug}/license`} className="text-cyan">Sign in</Link></div>
+      {!actor ? <div className="card p-6">Sign in with your Apixis ID to license a voice. <Link href={`/login?next=/voices/${slug}/license`} className="text-cyan">Sign in</Link>{" "}<Link href="/login?mode=forgot" className="text-cyan">Forgot password</Link></div>
         : <LicenseFlow voiceId={d.voice.id} voiceName={d.voice.display_name} uses={uses} channels={channels} territories={territories} maxTerm={p.max_term_months} publicationAllowed={p.publication} approvalRequired={d.voice.licensing_mode === "approval_required"} legalNote={LEGAL_REVIEW_NOTE} />}
     </div>
   );

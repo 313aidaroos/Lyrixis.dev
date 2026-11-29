@@ -20,7 +20,7 @@ const STEPS: { id: string; title: string; body: string[]; image?: { src: string;
     image: {
       src: "/how-to/account.webp",
       alt: "Lyrixis sign-in page with Log in with Apixis ID",
-      caption: "The sign-in page on lyrixis.vercel.app.",
+      caption: "The sign-in page on lyrixis.apixis.dev.",
     },
   },
   {
@@ -72,7 +72,7 @@ const STEPS: { id: string; title: string; body: string[]; image?: { src: string;
     body: [
       `Without a plan, press Unlock full lyrics · ${TRACK_UNLOCK_IXIS} Ixis. That is $3, paid from your Apixis Wallet. This unlock works today.`,
       `Lyrixis All-Access is $${ALL_ACCESS_MONTHLY_USD} a month (${ALL_ACCESS_MONTHLY_IXIS.toLocaleString()} Ixis). ${ALL_ACCESS_TERMS}`,
-      "You can pay by card or with Ixis. 100 Ixis equals $1. Card coming soon until card checkout is turned on. Add Ixis in the Apixis Wallet.",
+      "You can pay by card or with Ixis. 100 Ixis equals $1. Every Ixis site takes card AND Ixis, and lets you buy Ixis right on the site through Apixis Wallet. Where card checkout or on-site Ixis top-up isn't working on this site yet, it's coming soon. Add Ixis in the Apixis Wallet.",
       "After a song is unlocked you can correct a line and download TXT, SRT, LRC, or JSON.",
     ],
     image: {
@@ -112,7 +112,7 @@ export default function HowToPage() {
         <p className="font-mono text-xs uppercase tracking-[0.28em] text-cyan">Guide</p>
         <h1 className="mt-3 font-display text-4xl font-extrabold sm:font-marquee sm:text-5xl">How to use Lyrixis</h1>
         <p className="mt-4 text-lg text-ink-2">
-          Eight short steps. The pictures are from the live site at lyrixis.vercel.app.
+          Eight short steps. The pictures are from the live site at lyrixis.apixis.dev.
         </p>
         <ol className="mt-12 space-y-12">
           {STEPS.map((step, index) => (
@@ -145,6 +145,9 @@ export default function HowToPage() {
           </Link>
           <Link href="/login" className="btn-secondary px-5 py-2.5 text-sm">
             Sign in
+          </Link>
+          <Link href="/login?mode=forgot" className="btn-secondary px-5 py-2.5 text-sm">
+            Forgot password
           </Link>
         </div>
         <div className="mt-16">

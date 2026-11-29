@@ -7,7 +7,7 @@ export const dynamic = "force-dynamic";
 export async function POST(request: Request) {
   const secret = process.env.STRIPE_WEBHOOK_SECRET?.trim();
   if (!cardCheckoutReady() || !stripeSecret() || !secret) {
-    return Response.json({ error: { code: "card_coming_soon", message: "Card coming soon." } }, { status: 503 });
+    return Response.json({ error: { code: "card_coming_soon", message: "Every Ixis site takes card AND Ixis, and lets you buy Ixis right on the site through Apixis Wallet. Where card checkout or on-site Ixis top-up isn't working on this site yet, it's coming soon." } }, { status: 503 });
   }
   const payload = await request.text();
   if (!stripeSignatureOk(payload, request.headers.get("stripe-signature"), secret)) {

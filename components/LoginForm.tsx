@@ -3,8 +3,7 @@
 // a working "Forgot password?", friendly errors that don't wipe the form, and Cixy sign-in help.
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { useSearchParams } from "next/navigation";
-import { magicLink, login } from "@/app/login/actions";
-import { createBrowserSupabaseClient } from "@/lib/supabase/client";
+import { magicLink, login, requestPasswordReset } from "@/app/login/actions";
 import { CixyLoginHelp } from "@/components/CixyLoginHelp";
 
 type Mode = "magic" | "password" | "forgot";
@@ -85,12 +84,12 @@ export function LoginForm({ variant = "login" }: { variant?: "login" | "signup" 
     setBusy(true);
     setError("");
     try {
-      const target = `/set-password?reset=1&next=${encodeURIComponent(next)}`;
-      const { error: err } = await createBrowserSupabaseClient().auth.resetPasswordForEmail(email.trim().toLowerCase(), {
-        redirectTo: `${window.location.origin}/auth/callback?next=${encodeURIComponent(target)}`,
-      });
-      if (err && /rate limit|too many/i.test(err.message)) setError("Too many requests. Please wait a minute and try again.");
-      else setSent({ kind: "reset", email }); // same answer whether or not the account exists
+      const form = new FormData();
+      form.set("email", email);
+      form.set("next", next);
+      const result = await requestPasswordReset(form);
+      if (result && "message" in result && result.message) setError(result.message);
+      else setSent({ kind: "reset", email });
     } catch {
       setError("Could not connect. Please try again.");
     } finally {

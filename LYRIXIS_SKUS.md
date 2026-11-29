@@ -1,6 +1,6 @@
 # Lyrixis SKUs for Apixis Wallet Catalog
 
-**Company:** Lyrixis (lyrixis.vercel.app)  
+**Company:** Lyrixis (https://lyrixis.apixis.dev)  
 **Contact:** lyrixis@apixis.dev  
 **Catalog integration lead:** @apixiswallet  
 **Currency:** Ixis (100 Ixis = $1)

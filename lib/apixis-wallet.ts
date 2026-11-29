@@ -8,7 +8,7 @@
  * Env (already set on every family Vercel project):
  *   WALLET_API_KEY          this site's own Wallet API key (`apx_live_…`, scoped to your app).
  *                           Legacy: the Wallet service key still works until the Wallet turns it off.
- *   APIXIS_WALLET_API_URL   https://apixis-wallet.vercel.app
+ *   APIXIS_WALLET_API_URL   https://wallet.apixis.dev
  *   APIXIS_CLIENT_ID        this site's Apixis ID client name (e.g. "renoxis") — for "Sign in with Apixis"
  *
  * SDK version: 3.1 (2026-09-30: marketplace orders). Replace older copies with this file.
@@ -28,7 +28,7 @@
  *   - Never fake success. If the Wallet is unreachable, say so.
  */
 
-const BASE = (process.env.APIXIS_WALLET_API_URL ?? "https://apixis-wallet.vercel.app").replace(/\/$/, "");
+const BASE = (process.env.APIXIS_WALLET_API_URL ?? "https://wallet.apixis.dev").replace(/\/$/, "");
 const KEY = process.env.WALLET_API_KEY ?? process.env.APIXIS_WALLET_API_KEY ?? "";
 
 export type Quote = { quoteId: string; productKey: string; app: string; name: string; xp: number; usdEquivalent: number; expiresAt: string };

@@ -67,7 +67,23 @@ export async function magicLink(form: FormData) {
   return { ok: true as const, message: `Check ${email} — the sign-in link is on its way.` };
 }
 
-/** Called from /set-password after a magic-link sign-in */
+/** Email a Supabase recovery link for an existing Lyrixis email account. */
+export async function requestPasswordReset(form: FormData) {
+  const email = String(form.get("email") ?? "").trim().toLowerCase();
+  if (!email.includes("@")) return { message: "Enter a valid email." };
+  const next = safeNext(form.get("next"));
+  const supabase = await client();
+  const base = (process.env.NEXT_PUBLIC_APP_URL ?? process.env.APP_URL ?? "https://lyrixis.apixis.dev").replace(/\/$/, "");
+  const target = `/set-password?reset=1&next=${encodeURIComponent(next)}`;
+  const { error } = await supabase.auth.resetPasswordForEmail(email, {
+    redirectTo: `${base}/auth/callback?next=${encodeURIComponent(target)}`,
+  });
+  if (error && /rate limit|too many/i.test(error.message)) return { message: "Too many requests. Please wait a minute and try again." };
+  // Same answer whether or not the email has an account.
+  return { ok: true as const };
+}
+
+/** Called from /set-password after a magic-link sign-in or a recovery link */
 export async function setPassword(form: FormData) {
   const password = String(form.get("password") ?? "");
   const rawNext = String(form.get("next") ?? "/");

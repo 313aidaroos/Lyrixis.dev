@@ -161,9 +161,7 @@ export function RedeemButton({
             {cardLoading ? 'Opening checkout…' : 'Pay $3 by card'}
           </button>
         ) : (
-          <span className="inline-flex items-center rounded-full border border-gold/40 px-3 py-2 font-mono text-[10px] uppercase tracking-widest text-gold">
-            {CARD_COMING_SOON}
-          </span>
+          <p className="max-w-xs text-sm leading-relaxed text-ink-2">{CARD_COMING_SOON}</p>
         )}
       </div>
       {error && (
@@ -176,7 +174,7 @@ export function RedeemButton({
           ? 'Full synced lyrics, corrections, and TXT / SRT / LRC / JSON exports for this song. 300 Ixis ($3).'
           : "Unlock this track's exports for 300 Ixis ($3)."}{' '}
         All-Access is $30 a month when you are on that plan. Pay by card or with Ixis.{' '}
-        Not enough Ixis? <a href="https://apixis-wallet.vercel.app/buy" className="text-cyan hover:underline">Buy Ixis</a>
+        Not enough Ixis? <a href="https://wallet.apixis.dev/buy?product=lyrixis" className="text-cyan hover:underline">Buy Ixis</a>
       </p>
     </div>
   );

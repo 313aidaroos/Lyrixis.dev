@@ -1,5 +1,6 @@
 import { type NextRequest, NextResponse } from "next/server";
 import { createServerClient, type CookieOptions } from "@supabase/ssr";
+import { recoveryNext, verifyType } from "@/lib/auth-reset";
 import { updateSession } from "@/lib/supabase/middleware";
 
 function safeNext(raw: string | null | undefined): string {
@@ -13,7 +14,8 @@ export async function middleware(request: NextRequest) {
   if (pathname === "/auth/callback") {
     const token_hash = searchParams.get("token_hash");
     if (token_hash) {
-      const next = safeNext(searchParams.get("next"));
+      const otpType = verifyType(searchParams.get("type"));
+      const next = otpType === "recovery" ? recoveryNext(searchParams.get("next")) : safeNext(searchParams.get("next"));
       const response = NextResponse.redirect(new URL(next, request.url));
 
       const supabase = createServerClient(
@@ -35,9 +37,9 @@ export async function middleware(request: NextRequest) {
         }
       );
 
-      // CRITICAL: type: "email" accepts both signup + magiclink tokens
+      // type "email" accepts signup and magic-link tokens. A password reset is type "recovery".
       const { error } = await supabase.auth.verifyOtp({
-        type: "email",
+        type: otpType,
         token_hash,
       });
 
@@ -63,6 +65,7 @@ export const config = {
     "/upload/:path*",
     "/tracks/:path*",
     "/team/:path*",
+    "/billing/:path*",
     "/admin/:path*",
     "/voice-songs/:path*",
     "/login",

@@ -21,7 +21,7 @@ export const PAGE_HELP: Record<string, CixyPageHelpEntry> = {
       "Type a song, artist, writer or ISRC in the search box and press Search the catalog, or tap one of the Examples.",
       "Scroll to the live demo to see how a track becomes synced lyrics. How to use Lyrixis walks through every step.",
       "All-Access is $30 a month (3,000 Ixis). One song without the plan is $3 (300 Ixis). Labels use Contact sales.",
-      "Pay by card or with Ixis (100 Ixis = $1). Card coming soon until card checkout is turned on. Add Ixis in the Apixis Wallet.",
+      "Pay by card or with Ixis (100 Ixis = $1). Every Ixis site takes card AND Ixis, and lets you buy Ixis right on the site through Apixis Wallet. Where card checkout or on-site Ixis top-up isn't working on this site yet, it's coming soon. Add Ixis in the Apixis Wallet.",
       "To process your own song, sign in with Apixis ID and use Upload.",
     ],
     tips: ["The round ◈ button at the bottom right opens a full chat with me."],
@@ -43,7 +43,7 @@ export const PAGE_HELP: Record<string, CixyPageHelpEntry> = {
     steps: [
       "The top shows title, artist and IDs (ISRC, ISWC, UPC, writers) on file.",
       "Press Redeem · 300 Ixis ($3) to unlock this recording. You need to be signed in. All-Access is $30 a month.",
-      "Pay by card or with Ixis. Card coming soon until card checkout is turned on. If your Wallet is short, buy Ixis and come back.",
+      "Pay by card or with Ixis. Every Ixis site takes card AND Ixis, and lets you buy Ixis right on the site through Apixis Wallet. Where card checkout or on-site Ixis top-up isn't working on this site yet, it's coming soon. If your Wallet is short, buy Ixis and come back.",
       "Once unlocked, download the lyrics as .txt, .lrc or .json from the same card.",
     ],
     tips: ["Redeeming the same recording again doesn't charge you twice."],
@@ -67,7 +67,7 @@ export const PAGE_HELP: Record<string, CixyPageHelpEntry> = {
       "Lyrixis All-Access is $30 a month (3,000 Ixis). It renews every month. Cancel anytime; it stays on until the end of the paid month.",
       "Included now: unlimited song lyrics, plus your own voice model, 4 voice songs, and 1 release a month. Lyric video downloads, translations, and the Voices marketplace are marked Coming soon.",
       "Without the plan, one song is $3 (300 Ixis). That unlock still works today.",
-      "The full price list is on this page: song $3 (300 Ixis), voice setup $5 (500), voice song $6 (600), extra take 100 Ixis, release $9 (900, pending distributor), All-Access $30 a month. Card coming soon until card checkout is turned on.",
+      "The full price list is on this page: song $3 (300 Ixis), voice setup $5 (500), voice song $6 (600), extra take 100 Ixis, release $9 (900, pending distributor), All-Access $30 a month. Every Ixis site takes card AND Ixis, and lets you buy Ixis right on the site through Apixis Wallet. Where card checkout or on-site Ixis top-up isn't working on this site yet, it's coming soon.",
       "Labels and companies: fill in Contact sales. Company, your name, work email, phone if you want, songs per month, seats, and a message.",
       "After Awad approves the company, the owner opens Team and invites people by email. They get All-Access on that company's songs.",
     ],
@@ -179,7 +179,7 @@ export const PAGE_HELP: Record<string, CixyPageHelpEntry> = {
       "Your tracks table lists every song you uploaded, with status, language, access and confidence.",
       "Click a title to open its synced lyrics. Status moves from Queued to Completed (or Needs review) on its own.",
       "Paid shows Preview until you unlock a song for $3 (300 Ixis), or until your company Enterprise plan covers it.",
-      "Upload a track adds a new song. All-Access is $30 a month. Card coming soon until card checkout is turned on.",
+      "Upload a track adds a new song. All-Access is $30 a month. Every Ixis site takes card AND Ixis, and lets you buy Ixis right on the site through Apixis Wallet. Where card checkout or on-site Ixis top-up isn't working on this site yet, it's coming soon.",
       "The Ixis pill in the top bar is your Apixis Wallet balance. Buy Ixis tops it up.",
     ],
     tips: ["Confidence is how sure the transcription is. Low-confidence tracks are marked for review."],
@@ -193,7 +193,7 @@ export const PAGE_HELP: Record<string, CixyPageHelpEntry> = {
       "Tick the box confirming you have the rights to this recording. Lyrixis stores that confirmation.",
       "Press Upload and process. You go straight to the track page while the lyrics are made.",
     ],
-    tips: ["Processing is free. You pay $3 (300 Ixis) to unlock one song, or $30 a month for All-Access. Card coming soon until card checkout is turned on."],
+    tips: ["Processing is free. You pay $3 (300 Ixis) to unlock one song, or $30 a month for All-Access. Every Ixis site takes card AND Ixis, and lets you buy Ixis right on the site through Apixis Wallet. Where card checkout or on-site Ixis top-up isn't working on this site yet, it's coming soon."],
     suggestions: ["Which file format is best?", "How long does processing take?", "What does the rights box mean?"],
   },
   "/tracks/": {
@@ -202,7 +202,7 @@ export const PAGE_HELP: Record<string, CixyPageHelpEntry> = {
       "The status badge updates every few seconds until the lyrics are Completed (or Needs review).",
       "Press play. The current line highlights, and you can click any word to jump the audio there.",
       "Before unlocking you see the first 30 seconds. Press Unlock full lyrics · 300 Ixis ($3), unless your company plan already covers it.",
-      "All-Access is $30 a month. Pay by card or with Ixis. Card coming soon until card checkout is turned on. The 300 Ixis unlock works today.",
+      "All-Access is $30 a month. Pay by card or with Ixis. Every Ixis site takes card AND Ixis, and lets you buy Ixis right on the site through Apixis Wallet. Where card checkout or on-site Ixis top-up isn't working on this site yet, it's coming soon. The 300 Ixis unlock works today.",
       "After unlocking, use Correct to fix a line and Exports for TXT, SRT, LRC, or JSON. Lyric video is coming soon.",
     ],
     tips: [
@@ -215,7 +215,7 @@ export const PAGE_HELP: Record<string, CixyPageHelpEntry> = {
     title: "How to use Lyrixis",
     steps: [
       "Follow the numbered steps on this page: account, upload, processing, playback, retry, and paying.",
-      "All-Access is $30 a month (3,000 Ixis). One song is $3 (300 Ixis). Card coming soon until card checkout is turned on.",
+      "All-Access is $30 a month (3,000 Ixis). One song is $3 (300 Ixis). Every Ixis site takes card AND Ixis, and lets you buy Ixis right on the site through Apixis Wallet. Where card checkout or on-site Ixis top-up isn't working on this site yet, it's coming soon.",
       "Lyric video downloads, translations, and Voices are marked Coming soon because they are not available yet.",
       "Label / Enterprise: fill in Contact sales on Pricing. After approval, the owner invites the team from Team.",
     ],
@@ -305,7 +305,7 @@ export const PAGE_HELP: Record<string, CixyPageHelpEntry> = {
     title: "Voice songs checkout",
     steps: [
       "The prices are voice setup $5 (500 Ixis), a voice song $6 (600 Ixis), an extra take (100 Ixis), and a release $9 (900 Ixis).",
-      "Pay with Ixis or by card. Card coming soon until card checkout is turned on. Voice-song Ixis stays closed until those Wallet products are registered. Nothing is charged until then.",
+      "Pay with Ixis or by card. Every Ixis site takes card AND Ixis, and lets you buy Ixis right on the site through Apixis Wallet. Where card checkout or on-site Ixis top-up isn't working on this site yet, it's coming soon. Voice-song Ixis stays closed until those Wallet products are registered. Nothing is charged until then.",
       "All-Access ($30 a month) includes the voice model, 4 voice songs, and 1 release a month. A release stays pending distributor. The owner test pass skips the charge.",
       "An extra take is 100 Ixis only. 100 Ixis equals $1.",
     ],
@@ -446,14 +446,181 @@ export const PAGE_HELP: Record<string, CixyPageHelpEntry> = {
     tips: ["Raw voice recordings are not shown on this page. The studio queue is at Admin, Voice songs."],
     suggestions: ["What happens when I approve?"],
   },
+  "/voice-songs/train": {
+    title: "Train your voice",
+    steps: [
+      "This address opens the desk training page.",
+      "Press Train model after consent and the read-aloud check.",
+      "If the voice provider key is missing, the page says not configured. The demo finishes immediately and says it is a demo.",
+      "Delete my voice removes the model and the raw recording together.",
+    ],
+    tips: ["Re-recording is included in the one-time setup."],
+    suggestions: ["How long does training take?"],
+  },
+  "/voice-songs/write": {
+    title: "Write the lyric",
+    steps: [
+      "This address opens the desk writing page.",
+      "Choose a theme, mood, and genre, and add a note that is yours.",
+      "Ask Cixy for a verse and chorus, then edit any line.",
+      "Cixy refuses another artist's name, a known song title, or a request to copy a voice.",
+    ],
+    tips: ["Pay $6 (600 Ixis) or use one of the 4 monthly All-Access songs, then the song is generated."],
+    suggestions: ["Will Cixy copy a famous song?"],
+  },
+  "/voice-songs/admin": {
+    title: "Voice release queue",
+    steps: [
+      "This address opens the desk review queue.",
+      "Read the artist, title, split, and AI disclosure.",
+      "Approve to hand it to the distributor, or reject to send it back.",
+      "If a distributor is not configured, approval stays on file and the page says not configured.",
+    ],
+    tips: ["The song is not placed on a store from this page."],
+    suggestions: ["What happens when I approve?"],
+  },
+  "/voice-songs/song/": {
+    title: "A voice song",
+    steps: [
+      "This address opens that song on the desk.",
+      "Play the watermarked preview. The badge names the music provider and the voice provider.",
+      "Edit the lyric and press Re-sing. Three takes are included.",
+      "Request a release when a take is ready. The status stays pending distributor.",
+    ],
+    tips: ["An extra take after the included three is 100 Ixis."],
+    suggestions: ["Where do I download the song?"],
+  },
+  "/billing": {
+    title: "Billing",
+    steps: [
+      "This page lists card and Ixis payments on your account: the date, the amount, what it was for, and the method.",
+      "A card payment opens the processor receipt when one is stored. An Ixis payment opens a receipt you can print.",
+      "All-Access shows the next card renewal date when a card subscription is on the account.",
+      "Cancel All-Access stops the next card charge. Access stays on until the date shown.",
+      "If a row says Not stored, Lyrixis does not have that detail in an existing table. The note at the bottom names the gap.",
+    ],
+    tips: ["The Apixis Wallet is the balance of record. 100 Ixis equals $1."],
+    suggestions: ["How do I cancel All-Access?", "Where is my receipt?"],
+  },
+  "/billing/receipts/": {
+    title: "Receipt",
+    steps: [
+      "This page is one payment: the date, your account email, what it was for, the amount, and the method.",
+      "Press Print receipt to print or save it.",
+      "A card payment that has a processor link also shows Open the card receipt.",
+      "Back to billing returns to the full list.",
+    ],
+    tips: ["Ixis receipts say the Wallet is the balance of record."],
+    suggestions: ["What does this receipt mean?"],
+  },
   "/voices": {
     title: "Lyrixis Voices",
     steps: [
-      "Lyrixis Voices licenses Arabic and bilingual voices from creators who have agreed to it.",
-      "It is coming soon and invite-only. It is not included as a working part of the $30 plan yet.",
+      "If the page says Opening soon, Voices is invite-only. Press Join the waitlist and leave your email.",
+      "When Voices is open, search by name, language, dialect, or use, then press Filter.",
+      "Open a voice to read its dialect, permissions, and price in Ixis. Save or Compare keeps a shortlist on this device.",
+      "License asks for the use, channel, and territory. You pay from the Apixis Wallet, or with a plan allowance. The receipt freezes the terms.",
+      "Your own singing voice is Voice songs, not this marketplace. It is not part of the $30 plan.",
     ],
-    tips: [],
-    suggestions: ["What is Lyrixis Voices?"],
+    tips: ["Invite-only means sign in only helps if you already have access."],
+    suggestions: ["What is Lyrixis Voices?", "How do I license a voice?"],
+  },
+  "/voices/compare": {
+    title: "Compare voices",
+    steps: [
+      "The shortlist is stored on this device only. It is not an account.",
+      "Add voices with Compare on a voice card or a voice page.",
+      "Read dialect, tone, verification, and the starting Ixis price side by side.",
+      "Open a name to go to that voice, then License if you want to pay.",
+    ],
+    tips: ["Clearing this browser's storage clears the shortlist."],
+    suggestions: ["Where is my shortlist kept?"],
+  },
+  "/voices/saved": {
+    title: "Saved and recent voices",
+    steps: [
+      "Saved voices and recently opened voices are stored on this device only.",
+      "Open a name to go back to that voice page.",
+      "Nothing here is a purchase. A license and its receipt live in the workspace.",
+    ],
+    tips: ["A different browser will not show this list."],
+    suggestions: ["Why is my saved list empty?"],
+  },
+  "/voices/workspace": {
+    title: "Voices workspace",
+    steps: [
+      "Sign in. This page is your business workspace: plan voiceovers left, Ixis credit, and what you spent this month.",
+      "Open a project, write the script, and choose a voice you are allowed to use.",
+      "Pay from the workspace allowance or from your Apixis Wallet. Nothing is charged before you confirm.",
+      "When a job is delivered, open its receipt. The terms are the ones frozen at purchase.",
+    ],
+    tips: ["If Voices is still opening soon, this page stays on the waitlist instead of the workspace."],
+    suggestions: ["Where are my voiceovers?", "How do I pay for a license?"],
+  },
+  "/voices/creator": {
+    title: "Voices creator",
+    steps: [
+      "Sign in, then create a creator profile with a handle, a display name, and a short bio.",
+      "Choose what the voice may be used for, whether you approve scripts, and the languages and dialects.",
+      "Record or upload samples only as yourself. We do not take someone else's voice.",
+      "Earnings are described as 60 percent of each license after the Apixis fee and provider cost, in Ixis. Payouts are not available yet, so they stay on the Lyrixis ledger.",
+    ],
+    tips: ["You can pause or retire a voice later. Earnings are not guaranteed."],
+    suggestions: ["How do I offer my voice?", "When do creators get paid?"],
+  },
+  "/voices/admin": {
+    title: "Voices admin",
+    steps: [
+      "This queue is only for a Lyrixis Voices admin. Anyone else gets a not-found page.",
+      "Review voices waiting for verification and dialect review.",
+      "Read the ledger balance. Release matured earnings only from this page.",
+      "Purchases and workspaces listed here are the live or demo records, not a new charge.",
+    ],
+    tips: ["If Voices is closed, the page shows Opening soon instead of the queue."],
+    suggestions: ["How do I review a voice?"],
+  },
+  "/voices/creators/": {
+    title: "A creator's voices",
+    steps: [
+      "This page is one creator's public storefront: name, bio, and the voices they offer.",
+      "A demo badge means the creator is fictional sample data, not a real person.",
+      "Open a voice to read permissions and price, then License if it is available.",
+    ],
+    tips: ["Hire for a custom recording only shows when that creator turned it on."],
+    suggestions: ["Is this a real person?"],
+  },
+  "/voices/receipts/": {
+    title: "Voice license receipt",
+    steps: [
+      "Sign in. This receipt is one license: the voice, the seconds billed, and the Ixis or plan allowance that paid.",
+      "The license terms are frozen at purchase. They do not change if the voice's permissions change later.",
+      "Download the delivery from this page when the job is fulfilled.",
+      "A demo badge means no real money moved.",
+    ],
+    tips: ["The Wallet receipt id, when present, is the Apixis Wallet's record of the same charge."],
+    suggestions: ["Where do I download the voiceover?"],
+  },
+  "/voices/profile": {
+    title: "A voice",
+    steps: [
+      "Read the dialect, verification, and what this voice may be used for.",
+      "Play a sample. A demo badge means the voice is fictional.",
+      "Save or Compare keeps it on this device.",
+      "Press License when the voice is active and paid generation is allowed. The price is in Ixis.",
+    ],
+    tips: ["If the voice is not available for new licenses, the license page says so."],
+    suggestions: ["What am I allowed to do with this voice?"],
+  },
+  "/voices/license": {
+    title: "License a voice",
+    steps: [
+      "Sign in with Apixis ID. Forgot password is on this page if you use an email login.",
+      "Choose the use, channel, territory, and term. Blocked uses are not offered.",
+      "Write the script. If the creator must approve it, nothing is charged until they do.",
+      "Pay from your Apixis Wallet or a plan allowance. The receipt freezes the terms.",
+    ],
+    tips: ["Publication is offered only when that voice allows it."],
+    suggestions: ["When am I charged?", "What if the creator has to approve the script?"],
   },
 };
 
@@ -468,10 +635,17 @@ const FALLBACK: CixyPageHelpEntry = {
   suggestions: ["What can you do?", "How do I upload a song?"],
 };
 
-/** Exact route first, then the longest prefix ending in "/" (e.g. "/tracks/" for /tracks/trx_…). */
+const DYNAMIC_HELP: { test: RegExp; route: string }[] = [
+  { test: /^\/voices\/[^/]+\/license$/, route: "/voices/license" },
+  { test: /^\/voices\/[^/]+$/, route: "/voices/profile" },
+];
+
+/** Exact route first, then a known dynamic shape, then the longest prefix ending in "/" (e.g. "/tracks/" for /tracks/trx_…). */
 export function helpForPath(pathname: string): { route: string; entry: CixyPageHelpEntry } {
   const path = (pathname || "/").split("?")[0].replace(/(.)\/$/, "$1") || "/";
   if (PAGE_HELP[path]) return { route: path, entry: PAGE_HELP[path] };
+  const dynamic = DYNAMIC_HELP.find((item) => item.test.test(path) && PAGE_HELP[item.route]);
+  if (dynamic) return { route: dynamic.route, entry: PAGE_HELP[dynamic.route] };
   const prefix = Object.keys(PAGE_HELP)
     .filter((route) => route.endsWith("/") && route !== "/" && path.startsWith(route))
     .sort((a, b) => b.length - a.length)[0];

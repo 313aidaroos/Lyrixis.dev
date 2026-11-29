@@ -43,7 +43,11 @@ describe("Cixy page help", () => {
     expect(helpForPath("/tracks/trx_123").route).toBe("/tracks/");
     expect(helpForPath("/catalog/rec_amazing_grace").route).toBe("/catalog/");
     expect(helpForPath("/catalog").route).toBe("/catalog");
-    expect(helpForPath("/voices/compare").route).toBe("/voices");
+    expect(helpForPath("/voices/compare").route).toBe("/voices/compare");
+    expect(helpForPath("/voices/nouras-voice").entry.title).toBe("A voice");
+    expect(helpForPath("/voices/nouras-voice/license").entry.title).toBe("License a voice");
+    expect(helpForPath("/voices/workspace").entry.steps.join(" ")).toMatch(/workspace/);
+    expect(helpForPath("/voice-songs/train").entry.title).toBe("Train your voice");
     expect(helpForPath("/how-to").entry.title).toBe("How to use Lyrixis");
     expect(helpForPath("/team").entry.steps.join(" ")).toMatch(/Enterprise/);
     expect(helpForPath("/admin/enterprise").entry.steps.join(" ")).toMatch(/Mark as Enterprise/);
