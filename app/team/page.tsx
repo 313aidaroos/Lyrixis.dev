@@ -5,12 +5,21 @@ import { AppNav } from "@/components/AppNav";
 import { SiteFooter } from "@/components/SiteFooter";
 import { ALL_ACCESS_FEATURES } from "@/lib/ixis-pricing";
 import { inviteTeammateAction } from "./actions";
+import { ServiceUpgrade } from "@/components/ServiceUpgrade";
+import { isDatabaseUnavailable } from "@/lib/service-down";
 
 export const dynamic = "force-dynamic";
 
 export default async function TeamPage() {
-  const user = await requireUser();
-  const teams = await teamViewsFor(user);
+  let user;
+  let teams;
+  try {
+    user = await requireUser();
+    teams = await teamViewsFor(user);
+  } catch (error) {
+    if (isDatabaseUnavailable(error)) return <ServiceUpgrade />;
+    throw error;
+  }
 
   return (
     <div>

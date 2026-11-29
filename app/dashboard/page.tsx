@@ -5,12 +5,21 @@ import { AppNav } from "@/components/AppNav";
 import { SiteFooter } from "@/components/SiteFooter";
 import { ConfidenceBadge, StatusBadge } from "@/components/StatusBadge";
 import { ApixisWorldWelcome } from "@/components/ApixisWorldWelcome";
+import { ServiceUpgrade } from "@/components/ServiceUpgrade";
+import { isDatabaseUnavailable } from "@/lib/service-down";
 
 export const dynamic = "force-dynamic";
 
 export default async function DashboardPage() {
-  const user = await requireUser();
-  const tracks = await listTracks(user);
+  let user;
+  let tracks;
+  try {
+    user = await requireUser();
+    tracks = await listTracks(user);
+  } catch (error) {
+    if (isDatabaseUnavailable(error)) return <ServiceUpgrade />;
+    throw error;
+  }
 
   return (
     <div>

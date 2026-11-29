@@ -124,11 +124,16 @@ export default async function HomePage() {
 
                 {/* The free-floating Lyrixis L musical-note symbol */}
                 <div className="hero-mark relative z-10 flex h-72 w-72 sm:h-88 sm:w-88 items-center justify-center">
-                  <img
-                    src="/brand/mark.png"
-                    alt="Lyrixis musical intelligence mark"
-                    className="h-full w-full object-contain pointer-events-none select-none"
-                  />
+                  <picture>
+                    <source srcSet="/brand/mark@web.webp" type="image/webp" />
+                    <img
+                      src="/brand/mark@web.png"
+                      alt="Lyrixis musical intelligence mark"
+                      width={576}
+                      height={553}
+                      className="h-full w-full object-contain pointer-events-none select-none"
+                    />
+                  </picture>
                 </div>
 
                 {/* Right vertical transformation pills (matching mockup) */}
