@@ -1,6 +1,7 @@
 import { randomBytes } from "crypto";
 import { createClient, type SupabaseClient } from "@supabase/supabase-js";
 import { createAdminClient } from "@/lib/supabase/admin";
+import { getSupabaseDbSchema } from "@/lib/env";
 import { HttpError } from "@/lib/errors";
 import { normalizeIsrc, normalizeIswc, normalizeUpc, formatIsrc, formatIswc } from "@/lib/music-ids";
 
@@ -76,15 +77,12 @@ function createAnonClient(): SupabaseClient {
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
   const anon = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
   if (!url || !anon) {
-    throw new HttpError(
-      503,
-      "catalog_unconfigured",
-      "Catalog is not connected to Supabase yet."
-    );
+    throw new HttpError(503, "catalog_unavailable", "The catalog is temporarily unavailable. Please try again shortly.");
   }
   return createClient(url, anon, {
     auth: { persistSession: false, autoRefreshToken: false },
-  });
+    db: { schema: getSupabaseDbSchema() },
+  }) as SupabaseClient;
 }
 
 function mapRecording(row: RecordingRow): CatalogRecording {
@@ -162,7 +160,8 @@ export async function searchCatalog(rawQuery: string | null | undefined): Promis
     .limit(200);
 
   if (error) {
-    throw new HttpError(500, "catalog_search_failed", "Could not search the catalog.");
+    console.error("[catalog] search failed:", error.code ?? "", error.message ?? "");
+    throw new HttpError(503, "catalog_unavailable", "The catalog is temporarily unavailable. Please try again shortly.");
   }
 
   const rows = ((data ?? []) as RecordingRow[]).map(mapRecording);

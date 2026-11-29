@@ -12,5 +12,8 @@ export function createBrowserSupabaseClient() {
   if (!url || !key) {
     throw new Error("Supabase browser env missing: NEXT_PUBLIC_SUPABASE_URL / NEXT_PUBLIC_SUPABASE_ANON_KEY");
   }
-  return createBrowserClient(url, key);
+  const schema = process.env.NEXT_PUBLIC_SUPABASE_DB_SCHEMA?.trim() || "public";
+  return createBrowserClient(url, key, {
+    db: { schema: /^[A-Za-z_][A-Za-z0-9_]*$/.test(schema) ? schema : "public" },
+  });
 }

@@ -3,7 +3,10 @@ import { redirect } from "next/navigation";
 import { AppNav } from "@/components/AppNav";
 import { BillingCancel } from "@/components/BillingCancel";
 import { SiteFooter } from "@/components/SiteFooter";
-import { getUser } from "@/lib/auth";
+import { requireUser } from "@/lib/auth";
+import { HttpError } from "@/lib/errors";
+import { ServiceUpgrade } from "@/components/ServiceUpgrade";
+import { isDatabaseUnavailable } from "@/lib/service-down";
 import { formatBillingDate } from "@/lib/billing-history";
 import { loadBilling } from "@/lib/billing-load";
 
@@ -15,10 +18,16 @@ export const metadata = {
 };
 
 export default async function BillingPage() {
-  const user = await getUser();
-  if (!user) redirect("/login?next=/billing");
-
-  const billing = await loadBilling(user);
+  let user;
+  let billing;
+  try {
+    user = await requireUser();
+    billing = await loadBilling(user);
+  } catch (error) {
+    if (error instanceof HttpError && error.status === 401) redirect("/login?next=/billing");
+    if (isDatabaseUnavailable(error)) return <ServiceUpgrade />;
+    throw error;
+  }
 
   return (
     <div>

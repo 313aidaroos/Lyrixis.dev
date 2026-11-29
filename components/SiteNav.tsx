@@ -87,7 +87,10 @@ export function SiteNav() {
     >
       <div className="mx-auto flex max-w-7xl items-center justify-between gap-6 px-6 py-3">
         <Link href="/" className="flex shrink-0 items-center" aria-label="Lyrixis home">
-          <img src="/brand/logo-full.png" alt="" className="h-14 w-auto object-contain sm:h-16" />
+          <picture>
+            <source srcSet="/brand/logo-full@web.webp" type="image/webp" />
+            <img src="/brand/logo-full@web.png" alt="" width={253} height={128} className="h-14 w-auto object-contain sm:h-16" />
+          </picture>
         </Link>
 
         <nav className="hidden items-center gap-5 whitespace-nowrap text-sm lg:flex xl:gap-6" onMouseLeave={scheduleClose}>
