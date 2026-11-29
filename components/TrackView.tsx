@@ -4,6 +4,7 @@ import { useCallback, useEffect, useState } from "react";
 import { ConfidenceBadge, StatusBadge } from "@/components/StatusBadge";
 import { SyncedLyrics } from "@/components/SyncedLyrics";
 import { RedeemButton } from "@/components/RedeemButton";
+import { CARD_COMING_SOON } from "@/lib/card-copy";
 import type { ExportFormat, TrackDetail } from "@/types";
 
 const TERMINAL = new Set(["completed", "failed", "manual_review"]);
@@ -160,7 +161,7 @@ export function TrackView({ publicId }: { publicId: string }) {
         {!ready && track.status !== "failed" && (
           <p className="mt-6 text-sm text-ink-3">
             Lyrics are processing. The $3 unlock (300 Ixis) appears here when they are ready, so you only pay for a
-            finished transcription. All-Access is $30 a month. Card coming soon until card checkout is turned on. You can pay with Ixis.
+            finished transcription. All-Access is $30 a month. {CARD_COMING_SOON} You can pay with Ixis.
           </p>
         )}
       </header>
