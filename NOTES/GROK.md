@@ -5,6 +5,14 @@ Grok Bot (Developer Bot hub + product leads) notes. Every change Grok Bot makes 
 - Where: `app/billing/page.tsx`, `app/billing/actions.ts`, `app/billing/receipts/[source]/[id]/page.tsx`, `components/BillingCancel.tsx`, `components/PrintButton.tsx`, `components/AppNav.tsx`, `lib/billing-history.ts`, `lib/billing-load.ts`, `lib/billing-stripe.ts`, `lib/cixy-page-help.ts`, `middleware.ts`, `lib/supabase/middleware.ts`.
 - Who: Lyrixis Lead via cloud agent.
 - Undo: revert this commit, or close the draft PR if it is not merged. Nothing outside git changed. A cancel that already reached Stripe stays canceled until someone turns renewal back on in Stripe.
+## 2026-11-29 — Lyrixis Lead via cloud agent: card and Ixis copy
+- What: replaced customer-facing "Card coming soon" (and "Card checkout is not open yet") with the accurate line that every Ixis site takes card AND Ixis, and that a checkout which is not working on this site yet is coming soon. Added two lines to the Lyrixis Cixy persona and left the rest of the persona in place: "Nexxis is now called Ominixis — same product, the marketplace and transaction layer for the Apixis AI economy." and "Every Ixis site takes card AND Ixis, and lets you buy Ixis right on the site through Apixis Wallet. Where card checkout or on-site Ixis top-up isn't working on this site yet, it's coming soon." Card checkout still runs only when STRIPE_SECRET_KEY is set. No env, Stripe, or database change.
+- Where: `lib/card-copy.ts`, `lib/cixy-prompt.ts`, `lib/cixy-page-help.ts`, `lib/ixis-pricing.ts`, `lib/voice-songs/checkout.ts`, pricing, FAQ, how-to, upload, track, redeem, voice checkout, the static `/enterprise` page, README, and the card tests.
+## 2026-11-29 — Lyrixis Lead via cloud agent: Buy Ixis uses wallet.apixis.dev
+- What: the Buy Ixis link built in `lib/wallet.ts` now opens https://wallet.apixis.dev. `origin` stays `lyrixis`. The default `return_url` stays https://lyrixis.apixis.dev/dashboard. Confirmed that host returns 200 and the page title is "Apixis Wallet". No env var was changed. `lib/apixis-wallet.ts` is a separate SDK copy and is not edited in this change.
+- Where: `lib/wallet.ts`, `lib/wallet.test.ts`. Callers that already use `WALLET_BUY_URL` (site nav, footer, app nav, price list, pricing calculator) pick this up.
+- Who: Lyrixis Lead via cloud agent.
+- Undo: revert this commit, or close the draft PR if it is not merged. Nothing outside git changed.
 
 ## 2026-10-17 — Grok Lyrixis Lead via cloud agent: official logo cutout and public/brand kit
 - What: cut the note-shaped L and the Lyrixis wordmark out of the scene logo (coins, guitar, studio) with rembg segmentation plus a pixel alpha mask. No redraw. Flat-white versions keep that same alpha. The site header, footer, hero mark, favicon, apple-touch icon, home-screen icons, and OG image now use `public/brand/`. Old logo files are deleted.

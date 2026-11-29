@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { SignInPrompt } from "./bits";
+import { CARD_COMING_SOON } from "@/lib/card-copy";
 import { PAYMENTS_CLOSED_REASON } from "@/lib/voice-songs/checkout";
 import {
   VOICE_RELEASE_IXIS,
@@ -175,9 +176,9 @@ export function CheckoutPanel({
               Pay {product.price} by card
             </button>
           ) : (
-            <span data-testid="card-coming-soon" className="inline-flex items-center rounded-full border border-gold/40 px-3 py-2 font-mono text-[10px] uppercase tracking-widest text-gold">
-              Card coming soon
-            </span>
+            <p data-testid="card-coming-soon" className="max-w-xs text-sm leading-relaxed text-ink-2">
+              {CARD_COMING_SOON}
+            </p>
           ))}
         </div>
         {data.owner && <p className="mt-4 text-sm text-cyan">Owner test pass. This account skips the charge.</p>}

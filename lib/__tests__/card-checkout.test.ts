@@ -14,7 +14,10 @@ describe("card checkout gate", () => {
   it("prices a song at $3 and All-Access at $30, and never echoes a secret", () => {
     expect(trackCardCents()).toBe(300);
     expect(allAccessCardCents()).toBe(3000);
-    expect(CARD_COMING_SOON).toBe("Card coming soon");
+    expect(CARD_COMING_SOON).toBe(
+      "Every Ixis site takes card AND Ixis, and lets you buy Ixis right on the site through Apixis Wallet. Where card checkout or on-site Ixis top-up isn't working on this site yet, it's coming soon.",
+    );
+    expect(CARD_COMING_SOON.toLowerCase()).not.toContain("card coming soon");
     expect(publicCardMessage("refused sk_live_secret")).toBe(CARD_COMING_SOON);
     const song = checkoutForm({ userId: "user-1", product: "track", trackId: "rec_1", kind: "catalog", origin: "https://lyrixis.apixis.dev" });
     expect(song.get("mode")).toBe("payment");
