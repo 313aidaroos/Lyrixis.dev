@@ -15,6 +15,7 @@ export async function updateSession(request: NextRequest) {
     (path.startsWith("/upload") && !demoUpload) ||
     (path.startsWith("/tracks") && !demoTrack) ||
     path.startsWith("/team") ||
+    path.startsWith("/billing") ||
     (path.startsWith("/admin") && !demoQueue);
 
   if (!url || !anonKey) {
@@ -55,7 +56,8 @@ export async function updateSession(request: NextRequest) {
     return NextResponse.redirect(redirect);
   }
 
-  if (user && (path === "/login" || path === "/signup")) {
+  const forgot = path === "/login" && request.nextUrl.searchParams.get("mode") === "forgot";
+  if (user && (path === "/login" || path === "/signup") && !forgot) {
     const redirect = request.nextUrl.clone();
     redirect.pathname = "/dashboard";
     return NextResponse.redirect(redirect);

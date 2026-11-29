@@ -7,7 +7,7 @@
  * tier to the SKU price so an old seed can never show 299.
  *
  * All-Access is $30/month (3,000 Ixis). Card checkout runs only when STRIPE_SECRET_KEY
- * is set; otherwise the site says card coming soon. This file does not start a charge.
+ * is set; otherwise the public copy says every Ixis site takes card and Ixis, and that a missing checkout is coming soon. This file does not start a charge.
  * Label / Enterprise has no fixed price. Ixis balances stay in the Apixis Wallet.
  */
 export const IXIS_PER_DOLLAR = 100;
@@ -67,7 +67,7 @@ export const PLAN_FAQ: { q: string; a: string }[] = [
   },
   {
     q: "Can I pay with a card?",
-    a: "You can pay by card or with Ixis. 100 Ixis equals $1. Card coming soon until card checkout is turned on. Ixis works today: one song is 300 Ixis ($3) through the Apixis Wallet. Voice songs can take a card or Ixis once that checkout is open.",
+    a: "You can pay by card or with Ixis. 100 Ixis equals $1. Every Ixis site takes card AND Ixis, and lets you buy Ixis right on the site through Apixis Wallet. Where card checkout or on-site Ixis top-up isn't working on this site yet, it's coming soon. Ixis works today: one song is 300 Ixis ($3) through the Apixis Wallet. Voice songs can take a card or Ixis once that checkout is open.",
   },
   {
     q: "How do I cancel?",

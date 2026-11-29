@@ -173,6 +173,7 @@ function SignInCard({ ctx, why, compact, bare }: { ctx: Ctx; why: string; compac
     <>
       <p>Sign in with your Apixis ID to {why}. Anyone can watch the feed.</p>
       <a className={ctx.skin.button} href={ctx.skin.signInUrl}>Sign in with Apixis</a>
+      <p className={ctx.skin.muted}><a href="/login?mode=forgot">Forgot password</a></p>
       {!compact && <p className={ctx.skin.muted}>One Apixis account for every family site.</p>}
     </>
   );

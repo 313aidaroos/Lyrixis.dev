@@ -30,6 +30,9 @@ export function SignInPrompt({ next }: { next: string }) {
       <a href={`/auth/apixis/start?next=${encodeURIComponent(next)}`} className="btn-primary mt-4">
         Sign in with Apixis ID <span className="arrow">→</span>
       </a>
+      <p className="mt-4 text-sm text-ink-2">
+        Existing email account? <a href="/login?mode=forgot" className="text-cyan underline-offset-4 hover:underline">Forgot password</a>
+      </p>
     </div>
   );
 }

@@ -356,6 +356,7 @@ footer{border-top:1px solid var(--line-soft);padding:52px 0 40px;margin-top:60px
     <button class="tab" data-go="faq">FAQ</button>
     <a class="tab" href="/">Catalog</a>
     <a class="tab" href="/login">Sign in</a>
+    <a class="tab" href="/login?mode=forgot">Forgot password</a>
   </nav>
   <a class="navcta" href="#enterprise" data-go="enterprise">Talk to Lyrixis</a>
 </div>
@@ -520,7 +521,7 @@ footer{border-top:1px solid var(--line-soft);padding:52px 0 40px;margin-top:60px
   <div class="sec-head" style="padding-top:20px">
     <div class="eyebrow">Pricing</div>
     <h2>$30 a month, $3 a song, or contact sales.</h2>
-    <p class="lede" style="margin-top:14px">Pay by card or with Ixis (100 Ixis = $1). Card checkout is not open yet. Ixis top-ups happen in the Apixis Wallet. One song is still $3 (300 Ixis).</p>
+    <p class="lede" style="margin-top:14px">Pay by card or with Ixis (100 Ixis = $1). Every Ixis site takes card AND Ixis, and lets you buy Ixis right on the site through Apixis Wallet. Where card checkout or on-site Ixis top-up isn't working on this site yet, it's coming soon. Ixis top-ups happen in the Apixis Wallet. One song is still $3 (300 Ixis).</p>
   </div>
 
   <div class="grid g3" style="align-items:stretch">
@@ -670,9 +671,9 @@ curl -X POST https://api.lyrixis.com/v1/tracks \
 
   <details class="faq"><summary>What do I get for $30?</summary><p>Lyrixis All-Access is $30 a month (3,000 Ixis). It renews every month. Cancel anytime and it stays active until the end of the month you already paid for. Unlimited song lyrics is included. Lyric video downloads, translations, and Voices are coming soon. You can still pay $3 (300 Ixis) for one song.</p></details>
 
-  <details class="faq"><summary>Can I pay with a card?</summary><p>Yes. Pay by card or with Ixis (100 Ixis = $1). Card checkout is not open yet. Add Ixis in the Apixis Wallet. The $3 song unlock works today.</p></details>
+  <details class="faq"><summary>Can I pay with a card?</summary><p>Yes. Pay by card or with Ixis (100 Ixis = $1). Every Ixis site takes card AND Ixis, and lets you buy Ixis right on the site through Apixis Wallet. Where card checkout or on-site Ixis top-up isn't working on this site yet, it's coming soon. Add Ixis in the Apixis Wallet. The $3 song unlock works today.</p></details>
 
-  <details class="faq"><summary>How do I cancel?</summary><p>Cancel anytime. All-Access stays active until the end of the paid month. Email awad@apixis.dev. There is no cancel button yet, because card checkout is not open.</p></details>
+  <details class="faq"><summary>How do I cancel?</summary><p>Cancel anytime. All-Access stays active until the end of the paid month. Email awad@apixis.dev. Every Ixis site takes card AND Ixis, and lets you buy Ixis right on the site through Apixis Wallet. Where card checkout or on-site Ixis top-up isn't working on this site yet, it's coming soon.</p></details>
 
   <details class="faq"><summary>What is Ixis?</summary><p>Ixis is the balance in the Apixis Wallet. 100 Ixis equals $1. One song is 300 Ixis ($3). All-Access is 3,000 Ixis ($30) a month.</p></details>
 
@@ -743,7 +744,7 @@ curl -X POST https://api.lyrixis.com/v1/tracks \
         <a href="https://rawixis.dev" target="_blank" rel="noopener noreferrer">Rawixis</a>
         <a href="https://contraxis.dev" target="_blank" rel="noopener noreferrer">Contraxis</a>
         <a href="https://halaxis.apixis.dev" target="_blank" rel="noopener noreferrer">Halaxis</a>
-        <a href="https://recovra.apixis.dev" target="_blank" rel="noopener noreferrer">Recovra</a>
+        <a href="https://deduxis.apixis.dev" target="_blank" rel="noopener noreferrer">Deduxis (Recover)</a>
         <a href="https://deduxis.apixis.dev" target="_blank" rel="noopener noreferrer">Deduxis</a>
         <a href="https://geoxis.apixis.dev" target="_blank" rel="noopener noreferrer">Geoxis</a>
         <a href="https://ominixis.apixis.dev" target="_blank" rel="noopener noreferrer">Ominixis</a>
@@ -934,7 +935,7 @@ render();
 (function(){
   var HELP={
     home:["Lyrixis turns a recording into synced lyrics, language and structure data, and metadata.","Use the tabs at the top: Pricing, API, Enterprise and FAQ.","Request early access, or Explore the API, from the buttons on this page.","To try it on your own song, open https://lyrixis.apixis.dev, sign in with Apixis ID and use Upload."],
-    pricing:["Lyrixis All-Access is $30 a month (3,000 Ixis). It renews every month. Cancel anytime; it stays on until the end of the paid month.","Included now: unlimited song lyrics. Lyric video downloads, translations, and Voices are Coming soon.","Without the plan, one song is $3 (300 Ixis). That unlock works today.","Pay by card or with Ixis (100 Ixis = $1). Card checkout is not open yet. Add Ixis in the Apixis Wallet.","Labels and companies fill in Contact sales: company, name, work email, phone if you want, songs per month, seats, and a message.","After Awad approves the company, the owner opens Team and invites people by email. They get All-Access on that company's songs only."],
+    pricing:["Lyrixis All-Access is $30 a month (3,000 Ixis). It renews every month. Cancel anytime; it stays on until the end of the paid month.","Included now: unlimited song lyrics. Lyric video downloads, translations, and Voices are Coming soon.","Without the plan, one song is $3 (300 Ixis). That unlock works today.","Pay by card or with Ixis (100 Ixis = $1). Every Ixis site takes card AND Ixis, and lets you buy Ixis right on the site through Apixis Wallet. Where card checkout or on-site Ixis top-up isn't working on this site yet, it's coming soon. Add Ixis in the Apixis Wallet.","Labels and companies fill in Contact sales: company, name, work email, phone if you want, songs per month, seats, and a message.","After Awad approves the company, the owner opens Team and invites people by email. They get All-Access on that company's songs only."],
     api:["The API is asynchronous: upload a track, get a track id, then poll or get a webhook.","The endpoint list shows the whole surface: tracks, batches, exports, translations, usage and webhooks.","The API is in private preview. Email Lyrixis@Apixis.dev for a key."],
     enterprise:["Fill in your name, company and work email, the number of tracks and how you want to integrate.","Add your use case and a message, then press Send to Lyrixis.","We save the request and reply from Lyrixis@Apixis.dev with a plan, a price and a sample run."],
     faq:["Tap a question to open the answer.","Still stuck? Ask Cixy below, or email Lyrixis@Apixis.dev."]

@@ -18,6 +18,7 @@ describe("walletBuyUrl", () => {
     expect(url.pathname).toBe("/");
     expect(url.searchParams.get("origin")).toBe(WALLET_ORIGIN);
     expect(url.searchParams.get("origin")).toBe("lyrixis");
+    expect(url.searchParams.get("return_url")).toBe("https://lyrixis.apixis.dev/dashboard");
     expect(url.searchParams.get("return_url")).toBe(WALLET_RETURN_URLS.dashboard);
     expect(url.searchParams.get("return_url")).toBe(DEFAULT_WALLET_RETURN_URL);
     expect(WALLET_BUY_URL).toBe(url.toString());

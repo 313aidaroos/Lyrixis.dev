@@ -47,7 +47,7 @@ ffmpeg is the bundled `ffmpeg-static` binary. Set `FFMPEG_PATH` only if you want
 
 Ixis stays in the Apixis Wallet. A track unlock is the Wallet product `lyrixis.track.unlock` (300 Ixis). `POST /api/redeem` holds the Ixis, records the unlock in `track_unlocks`, then captures (released if recording fails). Set `WALLET_API_KEY` from `npm run family-keys` in the ApixisWallet repo.
 
-Card checkout is optional. Set `STRIPE_SECRET_KEY` (and `STRIPE_WEBHOOK_SECRET` for the renewal notice) to open it. Without those keys the site shows “Card coming soon” and Ixis keeps working. Card payments do not create an Ixis balance.
+Card checkout is optional. Set `STRIPE_SECRET_KEY` (and `STRIPE_WEBHOOK_SECRET` for the renewal notice) to open it. Every Ixis site takes card AND Ixis, and lets you buy Ixis right on the site through Apixis Wallet. Where card checkout or on-site Ixis top-up isn't working on this site yet, it's coming soon. Ixis keeps working. Card payments do not create an Ixis balance.
 
 ### 4. Transcription provider
 
@@ -103,7 +103,7 @@ Nothing in this repo talks to live vendors without keys. Before a paying-custome
 | `NEXT_PUBLIC_SUPABASE_ANON_KEY` | Browser + SSR auth |
 | `SUPABASE_SERVICE_ROLE_KEY` | Privileged API (never expose to the browser) |
 | `WALLET_API_KEY` | Apixis Wallet key for track unlocks (from `npm run family-keys`) |
-| `STRIPE_SECRET_KEY` | Optional. Card checkout. Leave unset to show “Card coming soon”. |
+| `STRIPE_SECRET_KEY` | Optional. Card checkout. Leave unset and the site still says every Ixis site takes card and Ixis, and that checkout on this site is coming soon where it is not on yet. |
 | `TRANSCRIPTION_API_KEY` | Whisper (or OpenAI-compatible) transcription |
 | ffmpeg | Bundled (`ffmpeg-static`); `FFMPEG_PATH` overrides. Normalizes to 16 kHz mono MP3 64k (a 12-min song is ~6 MB, under Whisper's 25 MB limit) |
 | `APP_URL` | Public URL for links and OAuth redirects |
