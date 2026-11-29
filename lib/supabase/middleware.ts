@@ -55,7 +55,8 @@ export async function updateSession(request: NextRequest) {
     return NextResponse.redirect(redirect);
   }
 
-  if (user && (path === "/login" || path === "/signup")) {
+  const forgot = path === "/login" && request.nextUrl.searchParams.get("mode") === "forgot";
+  if (user && (path === "/login" || path === "/signup") && !forgot) {
     const redirect = request.nextUrl.clone();
     redirect.pathname = "/dashboard";
     return NextResponse.redirect(redirect);
