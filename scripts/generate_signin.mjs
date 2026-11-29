@@ -26,14 +26,14 @@ try {
     type: 'magiclink',
     email,
     options: {
-      redirectTo: 'https://lyrixis.vercel.app/auth/callback?next=/dashboard'
+      redirectTo: 'https://lyrixis.apixis.dev/auth/callback?next=/dashboard'
     }
   });
   
   if (error) throw error;
   
   const hashedToken = data.properties.hashed_token;
-  const signinUrl = `https://lyrixis.vercel.app/auth/callback?token_hash=${hashedToken}&type=magiclink&next=/dashboard`;
+  const signinUrl = `https://lyrixis.apixis.dev/auth/callback?token_hash=${hashedToken}&type=magiclink&next=/dashboard`;
   
   console.log(JSON.stringify({
     ok: true,
