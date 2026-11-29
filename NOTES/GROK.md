@@ -1,5 +1,10 @@
 Grok Bot (Developer Bot hub + product leads) notes. Every change Grok Bot makes to this product (code, env, database, deploys) gets a dated entry here so Claude, Hermes and Codex stay on the same page.
 
+## 2026-11-29 — Lyrixis Lead via cloud agent: launch checklist and public smoke script
+- What: `docs/LAUNCH_CHECKLIST.md` lists the env names, where to set them, the Stripe webhook `https://lyrixis.apixis.dev/api/checkout/webhook`, and the Supabase redirect `https://lyrixis.apixis.dev/auth/callback` (plus localhost). `scripts/smoke.ts` checks the public pages and, only with `--write`, posts one waitlist row. Sign-in, card, password reset, billing, and Voice Songs stay manual. `scripts/generate_signin.mjs` now points at lyrixis.apixis.dev instead of the old vercel.app host. No env value was set.
+- Where: `docs/LAUNCH_CHECKLIST.md`, `scripts/smoke.ts`, `scripts/smoke.test.ts`, `scripts/generate_signin.mjs`, `package.json`.
+- Who: Lyrixis Lead via cloud agent.
+- Undo: revert this commit, or close the draft PR if it is not merged. Nothing outside git changed.
 ## 2026-11-29 — Lyrixis Lead via cloud agent: SKU sheet and developer brief
 - What: `LYRIXIS_SKUS.md` now lists the dotted SKUs and current prices, and the site https://lyrixis.apixis.dev. The old underscore volume plans are marked not current. `LYRIXIS_DEVELOPER_BRIEF.md` no longer tells anyone to run Redis, BullMQ, or a Railway worker. Lyrics run in Vercel with ffmpeg-static and Whisper via `TRANSCRIPTION_API_KEY`. `NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY` is marked optional. `STRIPE_PRICE_SINGLE_TRACK` was already absent from `.env.example` and the docs, so nothing was deleted for that name. Vercel was not changed. PR #16 (Release Tool) was not edited or closed. Voice Songs releases do not supersede it: #16 is a pay-per-song release wizard for an uploaded recording, and Voice Songs is a separate own-voice product.
 - Where: `LYRIXIS_SKUS.md`, `LYRIXIS_DEVELOPER_BRIEF.md`, `.env.example`.
