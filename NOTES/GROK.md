@@ -1,5 +1,10 @@
 Grok Bot (Developer Bot hub + product leads) notes. Every change Grok Bot makes to this product (code, env, database, deploys) gets a dated entry here so Claude, Hermes and Codex stay on the same page.
 
+## 2026-11-29 — Lyrixis Lead via cloud agent: stay up when the database is down
+- What: `GET /api/pricing/tiers` returns the locked price list (song $3/300 Ixis, voice setup $5/500, voice song $6/600, extra take 100 Ixis, release $9/900 pending distributor at 90/10, All-Access $30 or 3,000 Ixis a month, Label contact sales) when the table cannot be read, instead of 500. Catalog search returns 503 with a friendly message. `/catalog` still says the catalog is temporarily unavailable. Dashboard, upload, a track, team, billing, and the enterprise admin page show "Lyrixis is being upgraded and will be back shortly." instead of crashing when the database cannot be reached.
+- Where: `app/api/pricing/tiers/route.ts`, `lib/locked-prices.ts`, `services/catalog.ts`, `lib/service-down.ts`, `components/ServiceUpgrade.tsx`, `app/error.tsx`, `app/dashboard/page.tsx`, `app/upload/page.tsx`, `app/tracks/[id]/page.tsx`, `app/team/page.tsx`, `app/billing/page.tsx`, `app/admin/enterprise/page.tsx`, `lib/degrade.test.ts`.
+- Who: Lyrixis Lead via cloud agent.
+- Undo: revert this commit, or close the draft PR if it is not merged. Nothing outside git changed.
 ## 2026-11-29 — Lyrixis Lead via cloud agent: public health check
 - What: `GET /api/health` returns 200 while the app process is up. The body is booleans and status words: app, Cixy configured, card key present, Ixis wallet key present, database up or down, and a short git sha when the platform provides one. A database timeout or 5xx is `database: "down"` and the status stays 200. No secrets, hosts, or URLs are returned.
 - Where: `app/api/health/route.ts`, `lib/health.ts`, `lib/health.test.ts`.
