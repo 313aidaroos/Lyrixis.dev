@@ -34,6 +34,12 @@ export function getServiceRoleKey(): string {
   return required("SUPABASE_SERVICE_ROLE_KEY");
 }
 
+/** Postgres schema for Lyrixis tables. Unset means public. Not a secret. */
+export function getSupabaseDbSchema(env: Record<string, string | undefined> = process.env): string {
+  const raw = (env.SUPABASE_DB_SCHEMA ?? env.NEXT_PUBLIC_SUPABASE_DB_SCHEMA ?? "public").trim() || "public";
+  return /^[A-Za-z_][A-Za-z0-9_]*$/.test(raw) ? raw : "public";
+}
+
 export function getStorageBucket(): string {
   return optional("STORAGE_BUCKET") ?? "lyrixis-audio-private";
 }
