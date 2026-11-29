@@ -19,7 +19,7 @@ export function voicePaymentsLive(env: Record<string, string | undefined> = proc
 }
 
 export const PAYMENTS_CLOSED_REASON =
-  "Payments are not open yet. The Wallet products lyrixis.voice.setup, lyrixis.voice.song, lyrixis.voice.take, and lyrixis.voice.release are not registered, and card checkout is off. Nothing was charged.";
+  "The Wallet products lyrixis.voice.setup, lyrixis.voice.song, lyrixis.voice.take, and lyrixis.voice.release are not registered yet, so this checkout cannot charge. Every Ixis site takes card AND Ixis, and lets you buy Ixis right on the site through Apixis Wallet. Where card checkout or on-site Ixis top-up isn't working on this site yet, it's coming soon. Nothing was charged.";
 
 export function cardAllowed(sku: VoiceSongSku): boolean {
   return sku !== VOICE_TAKE_SKU;
