@@ -1,5 +1,10 @@
 Grok Bot (Developer Bot hub + product leads) notes. Every change Grok Bot makes to this product (code, env, database, deploys) gets a dated entry here so Claude, Hermes and Codex stay on the same page.
 
+## 2026-11-29 — Lyrixis Lead via cloud agent: SKU sheet and developer brief
+- What: `LYRIXIS_SKUS.md` now lists the dotted SKUs and current prices, and the site https://lyrixis.apixis.dev. The old underscore volume plans are marked not current. `LYRIXIS_DEVELOPER_BRIEF.md` no longer tells anyone to run Redis, BullMQ, or a Railway worker. Lyrics run in Vercel with ffmpeg-static and Whisper via `TRANSCRIPTION_API_KEY`. `NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY` is marked optional. `STRIPE_PRICE_SINGLE_TRACK` was already absent from `.env.example` and the docs, so nothing was deleted for that name. Vercel was not changed. PR #16 (Release Tool) was not edited or closed. Voice Songs releases do not supersede it: #16 is a pay-per-song release wizard for an uploaded recording, and Voice Songs is a separate own-voice product.
+- Where: `LYRIXIS_SKUS.md`, `LYRIXIS_DEVELOPER_BRIEF.md`, `.env.example`.
+- Who: Lyrixis Lead via cloud agent.
+- Undo: revert this commit, or close the draft PR if it is not merged. Nothing outside git changed.
 ## 2026-11-29 — Lyrixis Lead via cloud agent: shared-database migration pack, not applied
 - What: added `supabase/migrations-pack/` with 0001–0010 and the dated SQL files in run order. Tables, indexes, enum types, policies, and triggers in the copies are guarded so a second run does not fail on objects that already exist. The originals in `database/migrations/` are unchanged. Nothing was applied and no Supabase project was touched. The app reads optional `SUPABASE_DB_SCHEMA` / `NEXT_PUBLIC_SUPABASE_DB_SCHEMA` and stays on `public` when they are unset. No env value was set.
 - Where: `supabase/migrations-pack/`, `lib/env.ts`, `lib/supabase/admin.ts`, `lib/supabase/server.ts`, `lib/supabase/client.ts`, `lib/supabase/middleware.ts`, `services/catalog.ts`, `.env.example`, `lib/schema-env.test.ts`.
