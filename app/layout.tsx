@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { Manrope, Martian_Mono, Monoton } from "next/font/google";
+import Script from "next/script";
 import "./globals.css";
+import { IxlHydrated } from "@/components/IxlHydrated";
 import { CixyWidget } from "@/components/CixyWidget";
 import { CixyPageHelp } from "@/components/CixyPageHelp";
 
@@ -41,8 +43,11 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
+    // /ixl/i18n.js sets lang and dir before React hydrates (saved pick, country, browser, English).
+    <html lang="en" suppressHydrationWarning>
       <body className={`${marquee.variable} ${body.variable} ${mono.variable} font-body antialiased`}>
+        <Script src="/ixl/i18n.js" strategy="beforeInteractive" />
+        <IxlHydrated />
         <div className="site-stage" aria-hidden="true" />
         {children}
         <CixyWidget />
