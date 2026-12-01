@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { LegalPage, LEGAL_EMAIL, LEGAL_ENTITY, LEGAL_PLACE, LEGAL_UPDATED } from "@/components/LegalPage";
 
 export const metadata: Metadata = {
@@ -23,7 +24,7 @@ export default function PrivacyPage() {
         { heading: "What we collect", body: [
           "Account details from your Apixis ID: your email address, name if you give one, and an account identifier.",
           "Content you upload: audio files, lyrics, corrections, voice samples for Voice Songs, and messages you send to Cixy or to support.",
-          "Payment details: card payments are handled by Stripe. We receive the amount, date, status and a receipt reference, not your full card number. Ixis payments are recorded by the Apixis Wallet.",
+          "Payment details: you can pay by card or with Ixis. Card payments are handled by Stripe. We receive the amount, date, status and a receipt reference, not your full card number. Ixis payments are recorded by the Apixis Wallet. Every charge is emailed to you as a receipt and kept as a permanent record on your account Billing page.",
           "Usage and device data: pages viewed, actions taken, approximate location from your IP address, browser type and language. We use this to run, secure and improve the service and to pick your language.",
         ] },
         { heading: "How we use it", body: [
@@ -57,8 +58,11 @@ export default function PrivacyPage() {
         { heading: "Changes", body: [
           "We will post any change to this policy here with a new date. If a change is material, we will tell you before it takes effect.",
         ] },
+        { heading: "Refunds", body: [
+          <>Cancellation and refunds are described in <Link href="/refunds" className="text-cyan hover:underline">Refunds & cancellation</Link>. The permanent payment history for your account is the <Link href="/billing" className="text-cyan hover:underline">Billing</Link> page.</>,
+        ] },
         { heading: "Contact", body: [
-          <>{LEGAL_ENTITY}, {LEGAL_PLACE}. Email {mail}. This policy is governed by the laws of the State of Illinois.</>,
+          <>{LEGAL_ENTITY}, {LEGAL_PLACE}. Email {mail}. This policy is governed by the laws of the State of Illinois, without regard to its conflict-of-law rules. Disputes are brought in the state or federal courts located in Peoria County, Illinois.</>,
         ] },
       ]}
     />

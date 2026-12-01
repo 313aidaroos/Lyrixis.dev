@@ -10,7 +10,7 @@ export function LegalPage({ title, updated, intro, sections }: { title: string; 
       <SiteNav />
       <main className="mx-auto max-w-3xl px-6 py-16">
         <p className="font-mono text-[11px] uppercase tracking-widest text-ink-3" role="status">
-          Draft, pending legal review
+          In force. Counsel review is ongoing.
         </p>
         <h1 className="mt-3 text-4xl font-semibold text-ink">{title}</h1>
         <p className="mt-2 text-sm text-ink-3">Last updated {updated}</p>

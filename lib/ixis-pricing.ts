@@ -71,7 +71,7 @@ export const PLAN_FAQ: { q: string; a: string }[] = [
   },
   {
     q: "How do I cancel?",
-    a: "Cancel anytime. All-Access stays active until the end of the month you already paid for. Email awad@apixis.dev to cancel the renewal.",
+    a: "Cancel anytime from the Billing page, or email lyrixis@apixis.dev. All-Access stays active until the end of the month you already paid for. Cancellation takes effect at the end of that period.",
   },
   {
     q: "What is Ixis?",

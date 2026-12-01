@@ -37,7 +37,7 @@ export function BillingCancel({ renewsOn }: { renewsOn: string | null }) {
                     if (result.ok) setNote(result.note);
                     else setError(result.message);
                   })
-                  .catch(() => setError("Could not cancel the renewal. Email awad@apixis.dev."))
+                  .catch(() => setError("Could not cancel the renewal. Email lyrixis@apixis.dev."))
                   .finally(() => setBusy(false));
               }}
             >
