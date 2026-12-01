@@ -109,7 +109,7 @@ export async function loadStripeBilling(customerId: string | null, sessionIds: s
 
 export async function cancelSubscriptionAtPeriodEnd(subscriptionId: string): Promise<{ ok: true; endsAt: number | null } | { ok: false; message: string }> {
   const key = stripeSecret();
-  if (!key) return { ok: false, message: "Card cancel needs the card key on this server. Email awad@apixis.dev and no charge was changed." };
+  if (!key) return { ok: false, message: "Card cancel needs the card key on this server. Email lyrixis@apixis.dev and no charge was changed." };
   if (!/^sub_/.test(subscriptionId)) return { ok: false, message: "That subscription id is not a card subscription." };
   const response = await fetch(`https://api.stripe.com/v1/subscriptions/${encodeURIComponent(subscriptionId)}`, {
     method: "POST",
@@ -117,6 +117,6 @@ export async function cancelSubscriptionAtPeriodEnd(subscriptionId: string): Pro
     body: "cancel_at_period_end=true",
   });
   const json = (await response.json().catch(() => ({}))) as { current_period_end?: number; error?: { message?: string } };
-  if (!response.ok) return { ok: false, message: "Stripe could not cancel the renewal. Email awad@apixis.dev. Nothing else was changed." };
+  if (!response.ok) return { ok: false, message: "Stripe could not cancel the renewal. Email lyrixis@apixis.dev. Nothing else was changed." };
   return { ok: true, endsAt: typeof json.current_period_end === "number" ? json.current_period_end : null };
 }

@@ -43,10 +43,12 @@ export default function TermsPage() {
           "We may remove content or suspend accounts that break these terms.",
         ] },
         { heading: "Prices, payment and renewal", body: [
-          "Prices are shown on the Pricing page before you pay. One song unlock is $3 (300 Ixis). All-Access is $30 a month (3,000 Ixis). Label and Enterprise plans are quoted by our sales team.",
-          "You can pay by card through Stripe or with Ixis from your Apixis Wallet. 100 Ixis equals $1 of purchasing power on Apixis sites. Ixis is an in-world credit, not money: it has no cash value and cannot be withdrawn or exchanged for cash.",
-          "All-Access renews every month until you cancel. You can cancel at any time and keep access until the end of the month you paid for.",
-          <>Refunds follow our <Link href="/refunds" className="text-cyan hover:underline">Refund Policy</Link>.</>,
+          "Prices are shown on the Pricing page before you pay, and these terms use the same prices. One song unlock is $3 (300 Ixis). All-Access is $30 a month (3,000 Ixis). Label and Enterprise plans are quoted by our sales team and have no fixed price here.",
+          "All-Access is the plan that includes song lyrics, lyric video downloads, translations, and Voices. Lyric video downloads, translations, and the Voices marketplace are not available yet. The Pricing page marks them Coming soon. What works today is what that page marks Included: unlimited song lyrics (synced lyrics, playback, corrections, and TXT, SRT, LRC, and JSON downloads) and the own-voice allowance (your voice model, 4 voice songs, and 1 release each month). A Coming soon feature is not a separate charge. Turning one on does not by itself change the $30 monthly price. Until a feature is offered, these terms do not promise that it works.",
+          "You can pay by card or with Ixis from your Apixis Wallet. 100 Ixis equals $1. Ixis is an in-world credit, not money: it has no cash value and cannot be withdrawn or exchanged for cash.",
+          "All-Access renews every month until you cancel. You can cancel at any time from the Billing page, or by emailing us. Cancellation takes effect at the end of the current paid period, and you keep access until then. Lyrixis does not charge a one-time activation fee. A one-time activation fee is non-refundable.",
+          "Every charge, by card or with Ixis, is emailed to you as a receipt and kept as a permanent record on your account Billing page at https://lyrixis.apixis.dev/billing. That page is the payment history for the account.",
+          <>Refunds and cancellation follow our <Link href="/refunds" className="text-cyan hover:underline">Refunds & cancellation</Link> policy.</>,
         ] },
         { heading: "Voice Song releases", body: [
           "A release request does not put a song on any store. Store status stays pending distributor until a distributor accepts it. Master royalties a distributor reports for a Voice Song release are split 90% to you and 10% to Lyrixis.",

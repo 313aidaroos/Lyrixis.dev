@@ -10,7 +10,8 @@ describe("legal pages", () => {
     expect(shared).toContain('LEGAL_ENTITY = "Apixis Dev LLC"');
     expect(shared).toContain('LEGAL_PLACE = "Peoria, Illinois"');
     expect(shared).toContain('LEGAL_EMAIL = "lyrixis@apixis.dev"');
-    expect(shared).toContain("Draft, pending legal review");
+    expect(shared).toContain("In force. Counsel review is ongoing.");
+    expect(shared).not.toContain("Draft, pending legal review");
   });
 
   it.each(["app/terms/page.tsx", "app/privacy/page.tsx", "app/refunds/page.tsx"])("%s uses the shared page and Illinois law", (file) => {
@@ -32,6 +33,36 @@ describe("legal pages", () => {
     const terms = read("app/terms/page.tsx");
     expect(terms).toContain(`$${pricing.ALL_ACCESS_MONTHLY_USD} a month`);
     expect(terms).toContain(`(${pricing.TRACK_UNLOCK_IXIS} Ixis)`);
+  });
+
+  it("refunds states cancellation, receipts, and non-refundable activation fees", () => {
+    const src = read("app/refunds/page.tsx");
+    expect(src).toContain("Refunds & cancellation");
+    expect(src).toContain("by card or with Ixis");
+    expect(src).toContain("end of the current paid period");
+    expect(src).toContain("partial month");
+    expect(src).toContain("one-time activation fee is non-refundable");
+    expect(src).toContain("emailed receipt");
+    expect(src).toContain('href="/billing"');
+    expect(src).toContain("dispute a charge");
+    expect(src).toContain("Peoria County, Illinois");
+    expect(src).not.toContain("awad@apixis.dev");
+  });
+
+  it("privacy links to refunds and names the same courts", () => {
+    const src = read("app/privacy/page.tsx");
+    expect(src).toContain('href="/refunds"');
+    expect(src).toContain('href="/billing"');
+    expect(src).toContain("Peoria County, Illinois");
+    expect(src).toContain("emailed to you as a receipt");
+    expect(src).not.toContain("awad@apixis.dev");
+  });
+
+  it("the pricing FAQ uses the same cancel address as the legal pages", async () => {
+    const pricing = await import("@/lib/ixis-pricing");
+    const cancel = pricing.PLAN_FAQ.find((item) => item.q === "How do I cancel?");
+    expect(cancel?.a).toContain("lyrixis@apixis.dev");
+    expect(cancel?.a).not.toContain("awad@apixis.dev");
   });
 
   it("the footer links to the pages instead of mailto requests", () => {
