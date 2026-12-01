@@ -115,6 +115,35 @@ export const PAGE_HELP: Record<string, CixyPageHelpEntry> = {
     tips: [],
     suggestions: ["Is search free?", "What will Lyrixis do next?"],
   },
+  "/terms": {
+    title: "Terms of Service",
+    steps: [
+      "These are the rules for using Lyrixis, from Apixis Dev LLC in Peoria, Illinois.",
+      "Prices, renewal and cancellation are in section 6. Uploads and your rights are in section 4.",
+      "Questions? Ask me, or email lyrixis@apixis.dev.",
+    ],
+    tips: [],
+    suggestions: ["Can I cancel All-Access anytime?", "Who owns my uploads?"],
+  },
+  "/privacy": {
+    title: "Privacy Policy",
+    steps: [
+      "This page lists what Lyrixis collects, why, and who helps us process it.",
+      "To get a copy of your data or delete your account, email lyrixis@apixis.dev.",
+    ],
+    tips: [],
+    suggestions: ["Do you train AI on my songs?", "How do I delete my account?"],
+  },
+  "/refunds": {
+    title: "Refund Policy",
+    steps: [
+      "All-Access stops renewing when you cancel and stays on until the end of the paid month.",
+      "Song unlocks and Voice Songs are refunded if the job fails on our side.",
+      "Email lyrixis@apixis.dev with the date and receipt to ask for a refund.",
+    ],
+    tips: [],
+    suggestions: ["How do I cancel?", "My song failed. Can I get a refund?"],
+  },
   "/updates": {
     title: "Updates",
     steps: ["This page lists what shipped on Lyrixis, newest first.", "The catalog itself is the best place to see what's new."],
