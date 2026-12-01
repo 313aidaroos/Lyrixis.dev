@@ -2,6 +2,8 @@
  * Public health report. Booleans and status words only. Never a secret, a host, or a URL.
  */
 
+import { getSupabaseDbSchema } from "./env";
+
 export type HealthDatabase = "up" | "down";
 
 export type HealthReport = {
@@ -56,11 +58,18 @@ export async function probeDatabase(
   const url = env.NEXT_PUBLIC_SUPABASE_URL?.replace(/\/$/, "");
   const key = (env.SUPABASE_SERVICE_ROLE_KEY ?? env.NEXT_PUBLIC_SUPABASE_ANON_KEY)?.trim();
   if (!url || !key || !url.startsWith("https://")) return "down";
+  const schema = getSupabaseDbSchema(env);
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), timeoutMs);
   try {
     const response = await fetchImpl(`${url}/rest/v1/pricing_tiers?select=min_songs&limit=1`, {
-      headers: { apikey: key, authorization: `Bearer ${key}`, accept: "application/json" },
+      headers: {
+        apikey: key,
+        authorization: `Bearer ${key}`,
+        accept: "application/json",
+        // On the shared Ixis database the tables live in a non-public schema.
+        ...(schema === "public" ? {} : { "accept-profile": schema }),
+      },
       signal: controller.signal,
       cache: "no-store",
     });

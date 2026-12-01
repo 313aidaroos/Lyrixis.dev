@@ -49,8 +49,9 @@ export function SiteFooter() {
           <Link href="/updates" className="hover:text-ink">Updates</Link>
           <Link href="/waitlist" className="hover:text-ink">Early access</Link>
           <Link href="/login?mode=forgot" className="hover:text-ink">Forgot password</Link>
-          <a href="mailto:lyrixis@apixis.dev?subject=Terms%20request" className="hover:text-ink">Terms</a>
-          <a href="mailto:lyrixis@apixis.dev?subject=Privacy%20request" className="hover:text-ink">Privacy</a>
+          <Link href="/terms" className="hover:text-ink">Terms</Link>
+          <Link href="/privacy" className="hover:text-ink">Privacy</Link>
+          <Link href="/refunds" className="hover:text-ink">Refunds</Link>
           <a href="mailto:lyrixis@apixis.dev?subject=DMCA%20notice" className="hover:text-ink">Copyright / DMCA</a>
         </div>
         <div className="flex flex-col gap-2 text-sm text-ink-2">
