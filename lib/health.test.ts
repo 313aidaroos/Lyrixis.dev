@@ -66,4 +66,17 @@ describe("health report", () => {
     expect(calls[0]).toContain("/rest/v1/pricing_tiers");
     expect(JSON.stringify(healthReport({ env: {}, database: up }))).not.toContain("db.example.test");
   });
+
+  it("asks for the Lyrixis schema when it is not public", async () => {
+    const seen: Array<Record<string, string>> = [];
+    const probe = (async (_input: unknown, init?: RequestInit) => {
+      seen.push((init?.headers ?? {}) as Record<string, string>);
+      return new Response("[]", { status: 200 });
+    }) as typeof fetch;
+    const base = { NEXT_PUBLIC_SUPABASE_URL: "https://db.example.test", NEXT_PUBLIC_SUPABASE_ANON_KEY: "anon" };
+    await probeDatabase({ ...base, SUPABASE_DB_SCHEMA: "lyrixis" }, probe);
+    await probeDatabase(base, probe);
+    expect(seen[0]["accept-profile"]).toBe("lyrixis");
+    expect(seen[1]["accept-profile"]).toBeUndefined();
+  });
 });
