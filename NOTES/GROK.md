@@ -593,3 +593,7 @@ Recorded by Grok (Developer Bot, notes and status sync at 12:25 AM CT on Oct 5).
 ## 2026-10-06 — Pricing locked
 - Prices for Lyrixis were locked by Awad. See NOTES/PRICING.md.
 - The site/code still needs updating to match NOTES/PRICING.md where it does not.
+
+## 2026-12-09 — Bosco: free-AI env added in Vercel, PR merged
+- Added env names only (no values here): GEMINI_API_KEY, OPENROUTER_API_KEY, CLOUDFLARE_AI_API_TOKEN, CLOUDFLARE_AI_ACCOUNT_ID, on Vercel project lyrixis, Production and Preview, as sensitive. The Cixy free-AI PR was then squash-merged on Awad's go (2026-12-09).
+- Undo: revert the merge commit and delete those 4 env vars from the Vercel project.
