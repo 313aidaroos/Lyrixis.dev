@@ -186,7 +186,7 @@ export function ProviderLine({ session }: { session: Session }) {
       {item(p.kits, "Kits.ai fallback", "KITS_API_KEY")}
       {item(p.card, "Card checkout", "STRIPE_SECRET_KEY")}
       {item(p.toolost || p.revelator, "Distributor", "TOO_LOST_API_KEY or REVELATOR_API_KEY")}
-      {item(p.cixy, "Cixy", "ANTHROPIC_API_KEY")}
+      {item(p.cixy, "Cixy", "CLOUDFLARE_AI_API_TOKEN, GEMINI_API_KEY, OPENROUTER_API_KEY, GROQ_API_KEY, or ANTHROPIC_API_KEY")}
     </ul>
   );
 }

@@ -1,4 +1,5 @@
 // Change note (Claude, Sep 2026): GET = config check only (no paid call); POST rate limited. Kept this over main's paid health ping. See docs/LAUNCH_NOTES.md.
+import { cixyLlmConfigured } from "@/lib/ai/cixy-llm";
 import { jsonError, HttpError } from "@/lib/errors";
 import { assertRateLimit } from "@/lib/rate-limit";
 import { askCixy, logCixyExchange, normalizeMessages } from "@/services/cixy";
@@ -11,9 +12,9 @@ const SESSION_RE = /^[a-zA-Z0-9_-]{8,64}$/;
 
 // Health = configuration only. Pinging Anthropic here let anyone spend credits by reloading.
 export async function GET() {
-  const ready = Boolean(process.env.ANTHROPIC_API_KEY);
+  const ready = cixyLlmConfigured();
   return Response.json(
-    { cixy: "Lyrixis native AI", provider: "anthropic", ready, ...(ready ? {} : { error: "API key not configured" }) },
+    { cixy: "Lyrixis native AI", provider: "chain", ready, ...(ready ? {} : { error: "API key not configured" }) },
     { status: ready ? 200 : 503 },
   );
 }
@@ -36,10 +37,10 @@ export async function POST(request: Request) {
     const sessionId =
       typeof body.sessionId === "string" && SESSION_RE.test(body.sessionId) ? body.sessionId : "anon";
 
-    const { reply, model, usedCatalog } = await askCixy(messages);
+    const { reply, model, usedCatalog, provider } = await askCixy(messages);
     await logCixyExchange(sessionId, messages[messages.length - 1].content, reply, model, usedCatalog);
 
-    return Response.json({ reply, provider: "anthropic", model, usedCatalog });
+    return Response.json({ reply, provider, model, usedCatalog });
   } catch (error) {
     return jsonError(error);
   }

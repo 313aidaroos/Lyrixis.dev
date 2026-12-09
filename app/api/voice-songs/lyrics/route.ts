@@ -2,7 +2,9 @@ import { jsonError } from "@/lib/errors";
 import { saveSongDraft, suggestLyrics, voiceSession } from "@/lib/voice-songs/service";
 import { publicSong } from "@/lib/voice-songs/service";
 
+export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
+export const maxDuration = 60;
 
 export async function POST(request: Request) {
   try {

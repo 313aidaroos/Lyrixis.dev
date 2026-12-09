@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { CIXY_SYSTEM_PROMPT } from "../cixy-prompt";
+import { CIXY_SYSTEM_PROMPT, CIXY_SYSTEM_PROMPT_FREE } from "../cixy-prompt";
 import { CIXY_CORE } from "../apixis-cixy";
 
 describe("Lyrixis Cixy prompt", () => {
@@ -31,5 +31,20 @@ describe("Lyrixis Cixy prompt", () => {
     expect(CIXY_SYSTEM_PROMPT).toContain("1,000 free Ixis in the shared Apixis Wallet");
     expect(CIXY_SYSTEM_PROMPT).not.toMatch(/\$2\.99|test mode|stripe/i);
     expect(CIXY_SYSTEM_PROMPT).not.toMatch(/takes no card/i);
+  });
+
+  it("gives free models the same rules in a shorter prompt", () => {
+    expect(CIXY_SYSTEM_PROMPT.length).toBeGreaterThan(6000);
+    expect(CIXY_SYSTEM_PROMPT_FREE.length).toBeLessThan(4800);
+    expect(CIXY_SYSTEM_PROMPT_FREE.length).toBeLessThan(CIXY_SYSTEM_PROMPT.length);
+    expect(CIXY_SYSTEM_PROMPT_FREE.startsWith(CIXY_CORE)).toBe(true);
+    expect(CIXY_SYSTEM_PROMPT_FREE).toContain("specialized here as Lyrixis's native AI");
+    expect(CIXY_SYSTEM_PROMPT_FREE).toContain("$30");
+    expect(CIXY_SYSTEM_PROMPT_FREE).toContain("3,000 Ixis");
+    expect(CIXY_SYSTEM_PROMPT_FREE).toContain("300 Ixis");
+    expect(CIXY_SYSTEM_PROMPT_FREE).toContain("1,000 free Ixis");
+    expect(CIXY_SYSTEM_PROMPT_FREE).toContain("Ominixis");
+    expect(CIXY_SYSTEM_PROMPT_FREE).not.toMatch(/gain staging/i);
+    expect(CIXY_SYSTEM_PROMPT_FREE).not.toMatch(/stripe/i);
   });
 });

@@ -45,8 +45,8 @@ export default function CixyPage() {
               ))}
             </div>
             <p className="mt-6 text-xs text-ink-3">
-              Cixy runs on Anthropic Claude. Conversations are logged with an anonymous session id only. No
-              legal or tax advice; no live charges.
+              Conversations are logged with an anonymous session id only. No legal or tax advice; no live
+              charges.
             </p>
           </div>
           <div className="card flex flex-col overflow-hidden p-0">

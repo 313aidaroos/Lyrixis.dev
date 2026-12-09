@@ -1,3 +1,4 @@
+import { cixyComplete, cixyLlmConfigured, cixyTranscriptIsSensitive } from "@/lib/ai/cixy-llm";
 import { screenVoiceText } from "./safety";
 
 const DEFAULT_MODEL = "claude-haiku-4-5-20251001";
@@ -31,13 +32,11 @@ export function mockLyrics(input: { theme: string; mood: string; genre: string }
 export async function writeLyrics(input: { theme: string; mood: string; genre: string; draft: string; note: string }): Promise<{ lyrics: string; source: "cixy" | "mock" }> {
   const screened = screenVoiceText([input.theme, input.mood, input.genre, input.draft, input.note].join("\n"), "lyrics");
   if (!screened.ok) throw new Error(screened.reason);
-  const apiKey = process.env.ANTHROPIC_API_KEY?.trim();
   const mock = process.env.VOICE_SONGS_MOCK === "1" || process.env.VOICE_SONGS_MOCK === "true";
-  if (!apiKey) {
+  if (!cixyLlmConfigured()) {
     if (mock) return { lyrics: mockLyrics(input), source: "mock" };
-    throw new Error("Cixy is not configured (ANTHROPIC_API_KEY). You can still type your own lyrics.");
+    throw new Error("Cixy is not configured. You can still type your own lyrics.");
   }
-  const model = process.env.ANTHROPIC_MODEL?.startsWith("claude") ? process.env.ANTHROPIC_MODEL : DEFAULT_MODEL;
   const user = [
     `Genre: ${input.genre || "pop"}`,
     `Mood: ${input.mood || "warm"}`,
@@ -47,23 +46,20 @@ export async function writeLyrics(input: { theme: string; mood: string; genre: s
   ]
     .filter(Boolean)
     .join("\n");
-  const response = await fetch("https://api.anthropic.com/v1/messages", {
-    method: "POST",
-    headers: {
-      "x-api-key": apiKey,
-      "anthropic-version": "2023-06-01",
-      "content-type": "application/json",
-    },
-    body: JSON.stringify({
-      model,
-      max_tokens: 700,
+  const sensitive = cixyTranscriptIsSensitive([{ content: user }]);
+  let lyrics = "";
+  try {
+    const result = await cixyComplete({
       system: SYSTEM,
       messages: [{ role: "user", content: user }],
-    }),
-  });
-  const json = (await response.json().catch(() => ({}))) as { content?: { text?: string }[]; error?: { message?: string } };
-  if (!response.ok) throw new Error(json.error?.message || `Cixy failed (${response.status}).`);
-  const lyrics = json.content?.map((block) => block.text ?? "").join("\n").trim();
+      maxTokens: 700,
+      sensitive,
+      anthropicModel: process.env.ANTHROPIC_MODEL?.startsWith("claude") ? process.env.ANTHROPIC_MODEL : DEFAULT_MODEL,
+    });
+    lyrics = result.text.trim();
+  } catch {
+    throw new Error("Cixy could not write that.");
+  }
   if (!lyrics) throw new Error("Cixy returned an empty lyric.");
   const again = screenVoiceText(lyrics, "lyrics");
   if (!again.ok) throw new Error(again.reason);

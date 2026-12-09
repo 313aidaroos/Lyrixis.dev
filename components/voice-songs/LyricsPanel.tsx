@@ -54,7 +54,7 @@ export function LyricsPanel({ data, demo, onChanged }: { data: StudioPayload; de
       const json = (await response.json()) as { error?: { message?: string }; lyrics?: string; source?: string };
       if (!response.ok || !json.lyrics) throw new Error(json.error?.message || "Cixy could not write that.");
       setLyrics(json.lyrics);
-      setSource(json.source === "mock" ? "Local draft. Cixy live needs ANTHROPIC_API_KEY." : "Cixy wrote this. Edit any line.");
+      setSource(json.source === "mock" ? "Local draft. Cixy live needs a text provider key." : "Cixy wrote this. Edit any line.");
     } catch (err) {
       setError(err instanceof Error ? err.message : "Cixy failed.");
     } finally {
