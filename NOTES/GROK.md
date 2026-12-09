@@ -597,3 +597,12 @@ Recorded by Grok (Developer Bot, notes and status sync at 12:25 AM CT on Oct 5).
 ## 2026-12-09 — Bosco: free-AI env added in Vercel, PR merged
 - Added env names only (no values here): GEMINI_API_KEY, OPENROUTER_API_KEY, CLOUDFLARE_AI_API_TOKEN, CLOUDFLARE_AI_ACCOUNT_ID, on Vercel project lyrixis, Production and Preview, as sensitive. The Cixy free-AI PR was then squash-merged on Awad's go (2026-12-09).
 - Undo: revert the merge commit and delete those 4 env vars from the Vercel project.
+
+## 2026-12-09 (CT) — Bosco: contractor Fatih added to ADMIN_EMAILS on Vercel
+- What: Appended fatih@nexivionlabs.io to the Vercel env var ADMIN_EMAILS (Production and Preview) on Vercel project lyrixis, team 313aidaroos-projects. Awad approved this in chat on 2026-12-09. No other env var was changed, and the Apixis Wallet project was not touched.
+- Before: ADMIN_EMAILS = alaidaroosawad@gmail.com,awad@apixis.dev
+- After: ADMIN_EMAILS = alaidaroosawad@gmail.com,awad@apixis.dev,fatih@nexivionlabs.io
+- Deploy: production was redeployed from the current production build so the new value is picked up: https://lyrixis-66wfsxu8v-313aidaroos-projects.vercel.app (READY, and it holds the production domains).
+- Where: Vercel project settings only. This commit changes NOTES/GROK.md only.
+- Who: Bosco Bot.
+- Undo: in Vercel project lyrixis, remove ",fatih@nexivionlabs.io" from ADMIN_EMAILS for Production and Preview (back to alaidaroosawad@gmail.com,awad@apixis.dev), then redeploy production.
