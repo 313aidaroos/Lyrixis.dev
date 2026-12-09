@@ -1,3 +1,4 @@
+import { cixyLlmReady } from "@/lib/ai/cixy-llm";
 import { demoPreviewWav, zipStore } from "./audio";
 import { screenText } from "./filter";
 
@@ -21,7 +22,7 @@ export function providerStatus(env: NodeJS.ProcessEnv = process.env): ProviderSt
     toolost: set("TOO_LOST_API_KEY"),
     revelator: set("REVELATOR_API_KEY"),
     card: set("STRIPE_SECRET_KEY"),
-    cixy: set("ANTHROPIC_API_KEY"),
+    cixy: cixyLlmReady(env),
     speech: set("TRANSCRIPTION_API_KEY") || set("ELEVENLABS_API_KEY"),
   };
 }

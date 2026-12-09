@@ -38,6 +38,23 @@ describe("health report", () => {
     expect(report.database).toBe("up");
   });
 
+  it("counts a free text provider as Cixy, without echoing the key", () => {
+    const report = healthReport({
+      env: { GEMINI_API_KEY: "gemini-secret", CLOUDFLARE_AI_ACCOUNT_ID: "short" },
+      database: "up",
+    });
+    expect(report.cixy).toBe(true);
+    expect(JSON.stringify(report)).not.toContain("gemini-secret");
+    const cloudflareOnly = healthReport({
+      env: {
+        CLOUDFLARE_AI_ACCOUNT_ID: "a".repeat(32),
+        CLOUDFLARE_AI_API_TOKEN: "cf-secret",
+      },
+      database: "up",
+    });
+    expect(cloudflareOnly.cixy).toBe(true);
+  });
+
   it("treats an HTTP answer under 500 as reachable", () => {
     expect(databaseStateFromStatus(200)).toBe("up");
     expect(databaseStateFromStatus(401)).toBe("up");

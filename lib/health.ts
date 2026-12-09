@@ -2,6 +2,7 @@
  * Public health report. Booleans and status words only. Never a secret, a host, or a URL.
  */
 
+import { cixyLlmReady } from "./ai/cixy-llm";
 import { getSupabaseDbSchema } from "./env";
 
 export type HealthDatabase = "up" | "down";
@@ -25,7 +26,7 @@ export function healthCommit(env: Record<string, string | undefined>): string | 
 
 export function healthFlags(env: Record<string, string | undefined>): Pick<HealthReport, "cixy" | "card" | "ixis"> {
   return {
-    cixy: Boolean(env.ANTHROPIC_API_KEY?.trim()),
+    cixy: cixyLlmReady(env),
     card: Boolean(env.STRIPE_SECRET_KEY?.trim()),
     ixis: Boolean((env.WALLET_API_KEY ?? env.APIXIS_WALLET_API_KEY)?.trim()),
   };

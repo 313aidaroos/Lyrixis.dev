@@ -1,3 +1,4 @@
+import { cixyLlmConfigured } from "@/lib/ai/cixy-llm";
 import { askCixy } from "@/services/cixy";
 import { screenText } from "./filter";
 import type { LyricMessage } from "./types";
@@ -40,7 +41,7 @@ function demoDraft(theme: string, mood: string, genre: string, note: string): Ly
   ].join("\n");
   return {
     lyrics,
-    reply: "Demo Cixy wrote an original draft from your theme. Edit any line, then generate. A live Cixy reply needs ANTHROPIC_API_KEY.",
+    reply: "Demo Cixy wrote an original draft from your theme. Edit any line, then generate. A live Cixy reply needs a text provider key.",
     provider: "demo",
     blocked: null,
   };
@@ -60,11 +61,11 @@ export async function coWriteLyrics(input: {
     return { lyrics: "", reply: screened.reason, provider: input.demo ? "demo" : "cixy", blocked: screened.reason };
   }
 
-  if (input.demo || !process.env.ANTHROPIC_API_KEY) {
+  if (input.demo || !cixyLlmConfigured()) {
     if (!input.demo) {
       return {
         lyrics: "",
-        reply: "Cixy is not configured. Add ANTHROPIC_API_KEY, or open the demo to co-write a draft.",
+        reply: "Cixy is not configured. Add a text provider key, or open the demo to co-write a draft.",
         provider: "demo",
         blocked: null,
       };
